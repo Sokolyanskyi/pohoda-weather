@@ -10,6 +10,11 @@ next-env.d.ts
 
 # production
 /build
+/dist
+
+# android (Capacitor)
+/android/keystore/
+/.apk-build/
 
 # misc
 .DS_Store

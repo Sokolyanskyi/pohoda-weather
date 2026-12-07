@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "@/lib/client/prefs";
+import { reversePlace, searchPlaces } from "@/lib/client/net";
 import { placeSecondary } from "@/lib/places";
 import type { Place } from "@/lib/types";
 import { formatCoords } from "@/lib/format";
@@ -50,18 +51,9 @@ export function PlaceDialog({ open, onClose, onSelect }: PlaceDialogProps) {
       const next = new AbortController();
       controller.current = next;
       try {
-        const params = new URLSearchParams({
-          q: trimmed,
-          lang: prefs.locale,
-          count: "8",
-        });
-        const response = await fetch(`/api/places?${params.toString()}`, {
-          signal: next.signal,
-        });
-        if (!response.ok) throw new Error("search");
-        const data = (await response.json()) as { results?: GeoPlace[] };
+        const places = await searchPlaces(trimmed, prefs.locale, next.signal);
         if (!next.signal.aborted) {
-          setResults(data.results ?? []);
+          setResults(places as GeoPlace[]);
           setTouched(true);
         }
       } catch {
@@ -94,16 +86,8 @@ export function PlaceDialog({ open, onClose, onSelect }: PlaceDialogProps) {
           lon,
         };
         try {
-          const params = new URLSearchParams({
-            lat: String(lat),
-            lon: String(lon),
-            lang: prefs.locale,
-          });
-          const response = await fetch(`/api/places/reverse?${params.toString()}`);
-          if (response.ok) {
-            const data = (await response.json()) as { place?: Place };
-            if (data.place) place = { ...data.place, id: `geo:${lat},${lon}`, lat, lon };
-          }
+          const found = await reversePlace(lat, lon, prefs.locale);
+          if (found) place = { ...found, id: `geo:${lat},${lon}`, lat, lon };
         } catch {
           // Coordinates alone are enough for the forecast.
         }

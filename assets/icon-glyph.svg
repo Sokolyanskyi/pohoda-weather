@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    Знак Pohoda: солнце за облаком. Единственный источник графики для всех
+    растровых ассетов — android-иконки, сплэш, PWA. Фон, скругления и поля
+    добавляет scripts/android-assets.mjs.
+
+    Структура намеренная:
+      id="sun"   — диск солнца, силуэт. По нему строится монохромный слой.
+      id="cloud" — силуэт облака (окружности + база). Тоже силуэт, без теней.
+      остальное  — объём: лучи, тень на нижней кромке, блик.
+    Скрипт берёт только силуэты, поэтому декоративные слои можно менять
+    свободно — монохромная иконка Android 13+ не поедет.
+
+    Ореол солнца живёт в фоне (scripts/android-assets.mjs), а не здесь: он
+    полупрозрачный и растянул бы bbox при обрезке по содержимому.
+
+    Стыки облака касательные: низ левой и правой окружностей лежит на линии
+    дна y=394, поэтому в контуре нет изломов.
+    Границы знака: x 122…402, y 106…394 — почти квадрат, при обрезке под маску
+    лаунчера знак остаётся крупным.
+  -->
+  <defs>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="306" y1="146" x2="306" y2="258">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.55" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <linearGradient id="cloud" gradientUnits="userSpaceOnUse" x1="250" y1="220" x2="250" y2="394">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.62" stop-color="#eaf0ff"/>
+      <stop offset="1" stop-color="#c8d6f7"/>
+    </linearGradient>
+
+    <linearGradient id="cloudShade" gradientUnits="userSpaceOnUse" x1="250" y1="316" x2="250" y2="394">
+      <stop offset="0" stop-color="#8ea4dc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7d94d2" stop-opacity="0.5"/>
+    </linearGradient>
+
+    <radialGradient id="cloudLight" cx="0.42" cy="0.28" r="0.66">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="sunLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffdf0" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fffdf0" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="sunClip">
+      <circle cx="306" cy="202" r="56"/>
+    </clipPath>
+
+    <clipPath id="cloudClip">
+      <circle cx="198" cy="318" r="76"/>
+      <circle cx="262" cy="290" r="70"/>
+      <circle cx="320" cy="338" r="56"/>
+      <rect x="198" y="334" width="122" height="60"/>
+    </clipPath>
+  </defs>
+
+  <!-- Лучи. Рисуются до облака — нижние прячутся под ним, как и должно быть. -->
+  <g id="rays" stroke="#ffd166" stroke-width="11" stroke-linecap="round" opacity="0.95">
+    <path d="M306 120v-14"/>
+    <path d="M306 284v14"/>
+    <path d="M388 202h14"/>
+    <path d="M224 202h-14"/>
+    <path d="M364 144l10-10"/>
+    <path d="M248 260l-10 10"/>
+    <path d="M364 260l10 10"/>
+    <path d="M248 144l-10-10"/>
+  </g>
+
+  <circle id="sun" cx="306" cy="202" r="56" fill="url(#sun)"/>
+
+  <!-- Блик на диске: солнце читается как шар, а не как плоский кружок. -->
+  <g clip-path="url(#sunClip)">
+    <ellipse cx="286" cy="176" rx="36" ry="28" fill="url(#sunLight)"/>
+  </g>
+
+  <g id="cloud" fill="url(#cloud)">
+    <circle cx="198" cy="318" r="76"/>
+    <circle cx="262" cy="290" r="70"/>
+    <circle cx="320" cy="338" r="56"/>
+    <rect x="198" y="334" width="122" height="60"/>
+  </g>
+
+  <!-- Объём облака: тень по нижней кромке и мягкий блик сверху, всё под клипом.
+       Рисуется после силуэта — иначе заливка облака перекроет тени. -->
+  <g clip-path="url(#cloudClip)">
+    <rect x="110" y="316" width="290" height="84" fill="url(#cloudShade)"/>
+    <ellipse cx="250" cy="276" rx="130" ry="72" fill="url(#cloudLight)"/>
+  </g>
+</svg>

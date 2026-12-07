@@ -1099,6 +1099,16 @@ svg {
   background: var(--surface-solid);
 }
 
+/* На телефоне меню вылезает из-под шапки и накрывает вкладки; там сразу
+   открывается диалог выбора места — без подложки пилюля видит каждый тап.
+   Порог тот же, что у остальной мобильной вёрстки (900px). */
+@media (max-width: 900px) {
+  .place-menu,
+  .menu-backdrop {
+    display: none;
+  }
+}
+
 .place-pill svg {
   width: 15px;
   height: 15px;
@@ -4183,6 +4193,14 @@ input[type="search"]:focus {
   color: inherit;
   text-align: left;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease;
+}
+
+/* Тап-фидбек: в WebView без него кнопка выглядит мёртвой до раскрытия. */
+.history-toggle:active,
+.history-toggle[aria-expanded="true"] {
+  background: var(--brand-soft);
 }
 
 .history-toggle-text {
@@ -4423,6 +4441,17 @@ input[type="search"]:focus {
 }
 
 /* ------------------------------ responsive ------------------------------ */
+
+/* On phones the place dropdown opens under the sticky header, covers the tabs
+   and never closes on a second tap (the full-screen backdrop takes it). The
+   header button opens the place dialog directly instead. On desktop the
+   dropdown stays. */
+@media (max-width: 900px) {
+  .place-menu,
+  .menu-backdrop {
+    display: none;
+  }
+}
 
 @media (max-width: 900px) {
   /* Backdrop blur is the most expensive thing on a phone: every card becomes a

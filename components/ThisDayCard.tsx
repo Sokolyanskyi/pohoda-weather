@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePrefs } from "@/lib/client/prefs";
+import { fetchHistory } from "@/lib/client/net";
 import { formatPrecip, formatTemp, formatWind } from "@/lib/format";
 import type { MessageKey } from "@/lib/i18n";
 import { formatArchiveDate, formatDayMonth } from "@/lib/time";
@@ -41,16 +42,10 @@ export function ThisDayCard({ date, today, lat, lon }: ThisDayCardProps) {
   useEffect(() => {
     if (!open || years !== null || failed) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({
-      lat: String(lat),
-      lon: String(lon),
-      date,
-    });
-    fetch(`/api/history?${params.toString()}`, { signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("request"))))
-      .then((payload: { years?: HistoryYear[] }) => {
+    fetchHistory(lat, lon, date, controller.signal)
+      .then((list) => {
         if (controller.signal.aborted) return;
-        setYears(Array.isArray(payload.years) ? payload.years : []);
+        setYears(Array.isArray(list) ? list : []);
       })
       .catch(() => {
         if (controller.signal.aborted) return;

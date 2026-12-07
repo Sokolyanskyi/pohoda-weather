@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PrefsProvider, usePrefs } from "@/lib/client/prefs";
+import { NativeShell } from "./NativeShell";
 import { useWeather } from "@/lib/client/use-weather";
 import { REPO_URL } from "@/lib/config";
 import { errorMessage, type MessageKey } from "@/lib/i18n";
@@ -125,6 +126,7 @@ function Shell() {
                   className="menu-backdrop"
                   aria-hidden="true"
                   tabIndex={-1}
+                  onPointerDown={() => setPlacesOpen(false)}
                   onClick={() => setPlacesOpen(false)}
                 />
                 <div className="place-menu" role="menu" aria-label={t("header.place")}>
@@ -316,6 +318,7 @@ function Shell() {
 export function AppShell() {
   return (
     <PrefsProvider>
+      <NativeShell />
       <Shell />
     </PrefsProvider>
   );

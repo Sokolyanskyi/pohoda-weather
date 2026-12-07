@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FORECAST_DAYS, REFRESH_MS } from "@/lib/config";
+import { fetchWeather } from "@/lib/client/net";
 import type { Prefs, WeatherSnapshot } from "@/lib/types";
 
 interface WeatherState {
@@ -55,28 +56,14 @@ export function useWeather(prefs: Prefs, ready: boolean) {
         error: silent ? current.error : null,
       }));
       try {
-        const response = await fetch(buildUrl(prefs), {
-          signal: next.signal,
-          headers: { Accept: "application/json" },
-        });
-        if (!response.ok) {
-          let code = "unknown";
-          try {
-            const body = (await response.json()) as { error?: string };
-            if (body.error) code = body.error;
-          } catch {
-            // Keep the generic code.
-          }
-          throw new Error(code);
-        }
-        const data = (await response.json()) as WeatherSnapshot;
+        const result = await fetchWeather(prefs, next.signal);
         if (next.signal.aborted) return;
         setState({
-          data,
-          error: null,
+          data: result.snapshot,
+          error: result.stale ? "network" : null,
           loading: false,
           refreshing: false,
-          fetchedAt: Date.now(),
+          fetchedAt: result.fetchedAt || Date.now(),
         });
       } catch (error) {
         if (next.signal.aborted) return;

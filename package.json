@@ -8,10 +8,18 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "apk:assets": "node scripts/android-assets.mjs",
+    "apk:build": "node scripts/build-apk.mjs",
+    "apk": "node scripts/build-apk.mjs --assemble"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/status-bar": "^6.0.3",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -19,6 +27,7 @@
     "@types/node": "^24.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.3",
     "vitest": "^5.0.5"
   }
