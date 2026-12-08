@@ -32,7 +32,15 @@ export function Modal({
     restore.current = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => panel.current?.focus(), 30);
+    const timer = window.setTimeout(() => {
+      const element = panel.current;
+      if (!element) return;
+      // A field with autoFocus already owns the focus; stealing it would close
+      // the on-screen keyboard on Android.
+      const active = document.activeElement;
+      if (active && active !== element && element.contains(active)) return;
+      element.focus();
+    }, 30);
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

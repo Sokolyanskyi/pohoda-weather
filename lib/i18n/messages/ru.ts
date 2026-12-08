@@ -86,6 +86,7 @@ export const ru = {
   "radar.layer.wind": "Ветер",
   "radar.layer.temp": "Температура",
   "radar.frame": "Радар осадков для {place}",
+  "radar.timeout": "Карта загружается слишком долго.",
   "radar.loading": "Загружаю карту…",
   "radar.hint":
     "Время — на шкале под картой: радар показывает последние два часа и ближайшие 30 минут, прогнозные слои — до десяти дней.",
@@ -190,6 +191,7 @@ export const ru = {
   "place.empty": "Ничего не найдено. Попробуйте другое написание.",
   "place.useLocation": "Использовать моё местоположение",
   "place.locating": "Определяем местоположение…",
+  "place.recentEmpty": "Найдите город или используйте геолокацию.",
   "place.recent": "Недавние места",
   "place.results": "Результаты поиска",
   "place.searchError": "Не удалось выполнить поиск. Попробуйте ещё раз.",
@@ -197,6 +199,7 @@ export const ru = {
   "place.coords": "{lat}, {lon}",
   "place.myLocation": "Моё местоположение",
 
+  "common.noData": "Данных пока нет.",
   "common.loading": "Загрузка погоды…",
   "common.error": "Что-то пошло не так",
   "common.retry": "Попробовать снова",
@@ -236,6 +239,7 @@ export const ru = {
   "cond.thunder": "Гроза",
   "cond.hail": "Гроза с градом",
 
+  "theme.system": "Системная",
   "theme.daylight": "Дневной свет",
   "style.liquid-glass": "Жидкое стекло",
   "style.flat": "Плоский",
@@ -246,6 +250,7 @@ export const ru = {
   "style.claymorphism": "Клейморфизм",
   "style.vaporwave": "Вейпорвейв",
   "style.minimalism": "Минимализм",
+  "font.inter": "Inter",
   "font.system": "Системный",
   "font.grotesk": "Гротеск",
   "font.geometric": "Геометрический",

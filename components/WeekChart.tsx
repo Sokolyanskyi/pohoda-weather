@@ -4,6 +4,7 @@ import { usePrefs } from "@/lib/client/prefs";
 import { formatPercent, formatWind, tempValue } from "@/lib/format";
 import { directionKey, temperatureColor } from "@/lib/units";
 import { formatWeekday } from "@/lib/time";
+import type { MessageKey } from "@/lib/i18n";
 import type { DailyPoint } from "@/lib/types";
 import type { CSSProperties } from "react";
 import { WeatherIcon } from "./WeatherIcon";
@@ -75,6 +76,7 @@ export function WeekChart({ days }: { days: DailyPoint[] }) {
                   motion={prefs.motion}
                   size={30}
                 />
+                <span className="offscreen">{t(`cond.${day.kind}` as MessageKey)}</span>
 
                 <span className="wc-wind">{formatWind(day.windMax, prefs.wind, locale)}</span>
 

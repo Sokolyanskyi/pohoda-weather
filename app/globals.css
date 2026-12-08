@@ -1,7 +1,7 @@
 /* ==========================================================================
    Pohoda — theme tokens, layout and components.
-   Eleven colour schemes: four light, seven dark. Everything else is derived from
-   these tokens so themes stay consistent.
+   Twenty-seven colour schemes: four light, twenty-three dark. Everything
+   else is derived from these tokens so themes stay consistent.
    ========================================================================== */
 
 :root {
@@ -10,6 +10,10 @@
   --radius-sm: 14px;
   --radius-xs: 10px;
   --shell: 1180px;
+  /* Type scale: interface text never drops below 12px. */
+  --fs-2xs: 12px;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial,
     "Noto Sans", sans-serif;
@@ -28,7 +32,7 @@
   --border-strong: rgba(16, 36, 66, 0.18);
   --text: #0f1b2d;
   --muted: #55637a;
-  --muted-2: #7d8aa1;
+  --muted-2: #5f6c82;
   --brand: #2563eb;
   --brand-2: #4338ca;
   --brand-soft: rgba(37, 99, 235, 0.12);
@@ -63,7 +67,7 @@
   --border-strong: rgba(74, 50, 24, 0.2);
   --text: #2a1e10;
   --muted: #6d5a42;
-  --muted-2: #96836a;
+  --muted-2: #7d6a51;
   --brand: #b45309;
   --brand-2: #92400e;
   --brand-soft: rgba(180, 83, 9, 0.13);
@@ -98,7 +102,7 @@
   --border-strong: rgba(12, 60, 48, 0.19);
   --text: #0d2621;
   --muted: #4e6f66;
-  --muted-2: #78968c;
+  --muted-2: #587569;
   --brand: #0f766e;
   --brand-2: #115e59;
   --brand-soft: rgba(15, 118, 110, 0.13);
@@ -133,7 +137,7 @@
   --border-strong: rgba(80, 20, 50, 0.18);
   --text: #2c1020;
   --muted: #755064;
-  --muted-2: #9c7a8c;
+  --muted-2: #82616f;
   --brand: #be185d;
   --brand-2: #9d174d;
   --brand-soft: rgba(190, 24, 93, 0.12);
@@ -865,10 +869,24 @@
 }
 
 /* ------------------------------- fonts -----------------------------------
-   Interface typefaces (html[data-font], see lib/font). All stacks resolve to
-   fonts already installed on the device, so switching is instant and works
-   offline. The default "system" stack lives on :root — no block needed.
+   Interface typefaces (html[data-font], see lib/font). "inter" is bundled
+   locally; the other stacks are installed on the device, so switching is
+   instant and works offline.
    ------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Pohoda Sans";
+  src: url("/fonts/inter-var.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  /* Bundled locally and preloaded from the document head: no flash of
+     fallback text, and no layout shift if the first paint wins the race. */
+  font-display: optional;
+}
+
+[data-font="inter"] {
+  --font-sans: "Pohoda Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
 
 [data-font="grotesk"] {
   --font-sans: "Helvetica Neue", Helvetica, Roboto, Arial, "Liberation Sans", sans-serif;
@@ -916,10 +934,13 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Никакой синей подсветки при касании кнопок и инпутов. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
   min-height: 100dvh;
   font-family: var(--font-sans);
   background: var(--bg);
@@ -930,6 +951,7 @@ body {
   /* `hidden` turns body into a scroll container and breaks position: sticky,
      so clip horizontal overflow instead. */
   overflow-x: clip;
+  overscroll-behavior-y: contain;
 }
 
 button,
@@ -987,6 +1009,11 @@ svg {
   outline-offset: 2px;
 }
 
+/* Мышь и касание не оставляют фокус-ринг; клавиатура (:focus-visible) его сохраняет. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .offscreen {
   position: absolute;
   width: 1px;
@@ -1003,6 +1030,7 @@ svg {
 
 .app {
   position: relative;
+  min-height: 100vh;
   min-height: 100dvh;
   isolation: isolate;
 }
@@ -1012,9 +1040,14 @@ svg {
   z-index: 2;
   width: min(100%, var(--shell));
   margin: 0 auto;
-  padding: clamp(14px, 2.4vw, 26px) clamp(12px, 3vw, 28px) 32px;
+  padding:
+    max(clamp(14px, 2.4vw, 26px), env(safe-area-inset-top))
+    max(clamp(12px, 3vw, 28px), env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(clamp(12px, 3vw, 28px), env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
   min-height: 100dvh;
 }
 
@@ -1025,12 +1058,11 @@ svg {
   flex-wrap: wrap;
   padding: 10px 12px;
   border-radius: 20px;
-  background: var(--surface-2);
   background: var(--surface-solid);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   position: sticky;
-  top: 10px;
+  top: max(10px, env(safe-area-inset-top));
   z-index: 30;
 }
 
@@ -1075,7 +1107,7 @@ svg {
 }
 
 .brand-text small {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -1364,7 +1396,7 @@ svg {
 
 .eyebrow {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -1377,7 +1409,7 @@ svg {
   gap: 5px;
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1390,6 +1422,16 @@ svg {
 .chip-warn {
   background: var(--warn-soft);
   color: var(--warn);
+}
+
+/* Light themes lift the chip tint towards white, so the accent text needs one
+   more step of contrast to stay above 4.5:1. */
+[data-scheme="light"] .chip-soft {
+  color: var(--brand-2);
+}
+
+[data-scheme="light"] .chip-warn {
+  color: color-mix(in srgb, var(--warn) 75%, #000);
 }
 
 .btn {
@@ -1666,7 +1708,7 @@ svg {
 }
 
 .hero-stat small {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -1725,7 +1767,7 @@ svg {
 }
 
 .hour-time {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -1738,7 +1780,7 @@ svg {
 }
 
 .hour-rain {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 650;
   color: var(--icon-drop);
   font-variant-numeric: tabular-nums;
@@ -1811,7 +1853,7 @@ svg {
 }
 
 .detail-label {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -1825,7 +1867,7 @@ svg {
 }
 
 .detail-hint {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--muted-2);
 }
 
@@ -2062,7 +2104,7 @@ svg {
 .sun-label {
   position: absolute;
   bottom: 0;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -2091,7 +2133,7 @@ svg {
 }
 
 .sun-stats dt {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
 }
 
@@ -2168,7 +2210,7 @@ svg {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 0.62rem;
+  font-size: var(--fs-2xs);
   font-weight: 650;
   color: var(--muted);
   z-index: 1;
@@ -2218,7 +2260,7 @@ svg {
 }
 
 .summary > span {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   font-weight: 600;
 }
@@ -2231,7 +2273,7 @@ svg {
 }
 
 .summary > small {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   color: var(--muted-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2299,7 +2341,7 @@ svg {
 }
 
 .day-name small {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted-2);
 }
 
@@ -2315,7 +2357,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   color: var(--icon-drop);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
@@ -2428,7 +2470,7 @@ svg {
 }
 
 .day-details dt {
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
 }
 
@@ -2441,7 +2483,7 @@ svg {
 .legend {
   margin-top: 10px;
   padding: 0 6px;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   color: var(--muted-2);
 }
 
@@ -2476,7 +2518,10 @@ svg {
   z-index: 80;
   display: grid;
   place-items: center;
-  padding: clamp(8px, 3vw, 28px);
+  padding:
+    max(clamp(8px, 3vw, 28px), env(safe-area-inset-top))
+    clamp(8px, 3vw, 28px)
+    max(clamp(8px, 3vw, 28px), env(safe-area-inset-bottom));
 }
 
 .modal-backdrop {
@@ -2497,6 +2542,7 @@ svg {
 .modal {
   position: relative;
   width: min(100%, 560px);
+  max-height: min(88vh, 900px);
   max-height: min(88dvh, 900px);
   display: flex;
   flex-direction: column;
@@ -2610,7 +2656,7 @@ svg {
 }
 
 .settings-toggle-action {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--brand);
   white-space: nowrap;
@@ -2673,7 +2719,7 @@ svg {
 }
 
 .place-current small {
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -2719,7 +2765,7 @@ svg {
 }
 
 .provider-main strong {
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   letter-spacing: -0.01em;
   hyphens: auto;
   display: -webkit-box;
@@ -2730,7 +2776,7 @@ svg {
 }
 
 .provider-main small {
-  font-size: 0.62rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2744,7 +2790,7 @@ svg {
 }
 
 .provider-side .chip {
-  font-size: 0.6rem;
+  font-size: var(--fs-2xs);
   padding: 1px 7px;
   line-height: 1.5;
 }
@@ -2780,7 +2826,7 @@ svg {
 }
 
 .field-label {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -2830,7 +2876,7 @@ input[type="search"]:focus {
 
 .hint {
   margin-top: 6px;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   color: var(--muted-2);
 }
 
@@ -2839,14 +2885,14 @@ input[type="search"]:focus {
   flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--surface-2);
   border: 1px solid var(--border);
 }
 
 .seg {
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 9px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--muted);
@@ -2884,7 +2930,7 @@ input[type="search"]:focus {
 }
 
 .option small {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
   font-weight: 500;
 }
@@ -2938,16 +2984,16 @@ input[type="search"]:focus {
 }
 
 .theme-name {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   line-height: 1.2;
 }
 
 .theme-scheme {
-  font-size: 0.56rem;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.55;
   align-self: flex-start;
   margin-top: -3px;
 }
@@ -2972,7 +3018,7 @@ input[type="search"]:focus {
   border-radius: 13px;
   background: var(--surface-2);
   border: 1.5px solid var(--border);
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   font-weight: 600;
   color: var(--muted);
   transition: border-color 0.18s var(--ease), background 0.18s var(--ease), color 0.18s var(--ease);
@@ -3099,7 +3145,7 @@ input[type="search"]:focus {
 }
 
 .place-section h4 {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3141,7 +3187,7 @@ input[type="search"]:focus {
 }
 
 .place-main small {
-  font-size: 0.71rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3149,7 +3195,7 @@ input[type="search"]:focus {
 }
 
 .place-coords {
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -3367,7 +3413,7 @@ input[type="search"]:focus {
   padding: 20px 8px 4px;
   margin-top: 24px;
   border-top: 1px solid var(--border);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -3471,7 +3517,7 @@ input[type="search"]:focus {
 }
 
 .wc-rain {
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   line-height: 1;
   color: #8ab4ff;
@@ -3483,7 +3529,10 @@ input[type="search"]:focus {
 }
 
 .wc-wind {
-  font-size: 0.7rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--fs-xs);
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -3508,7 +3557,7 @@ input[type="search"]:focus {
 }
 
 .wc-day {
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   color: var(--muted);
   letter-spacing: 0.02em;
@@ -3572,7 +3621,7 @@ input[type="search"]:focus {
 
 .wind-readout small {
   margin-top: 3px;
-  font-size: 0.68rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
 }
 
@@ -3769,19 +3818,25 @@ input[type="search"]:focus {
 }
 
 /* Snow settles wherever it can: crowns while they are up, branch tips once
-   the trees are bare, and every fir tier all year round. */
-.wind-crown-snow ellipse,
-.wind-branch-snow ellipse,
-.wind-fir-snow ellipse {
-  fill: #eef4fb;
+   the trees are bare, and every fir tier all year round. Each cap is a drawn
+   shape: a white body over a bluish underside shade, so it reads as snow
+   lying on the branch rather than a flat white patch. */
+.wind-snowcap {
   opacity: 0;
   transition: opacity 1.2s ease;
 }
 
-.wind-card[data-snowy="true"] .wind-crown-snow ellipse,
-.wind-card[data-snowy="true"] .wind-branch-snow ellipse,
-.wind-card[data-snowy="true"] .wind-fir-snow ellipse {
-  opacity: 0.95;
+.wind-card[data-snowy="true"] .wind-snowcap {
+  opacity: 1;
+}
+
+.wind-snowcap-body {
+  fill: url(#windSnowGrad);
+}
+
+.wind-snowcap-shade {
+  fill: #7e9cbd;
+  opacity: 0.5;
 }
 
 /* Muted grass poking through the snow. */
@@ -4255,7 +4310,7 @@ input[type="search"]:focus {
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: var(--fs-xs);
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
@@ -4320,7 +4375,7 @@ input[type="search"]:focus {
 }
 
 .history-stats dt {
-  font-size: 0.66rem;
+  font-size: var(--fs-2xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
@@ -4531,13 +4586,18 @@ input[type="search"]:focus {
 
 @media (max-width: 640px) {
   .shell {
-    padding: 8px 10px 24px;
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(24px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
   }
 
   .topbar {
-    padding: 8px 10px;
+    padding: 6px 8px;
     border-radius: 17px;
-    top: 6px;
+    top: max(6px, env(safe-area-inset-top));
+    row-gap: 4px;
   }
 
   .brand-mark {
@@ -4581,16 +4641,16 @@ input[type="search"]:focus {
   }
 
   .wc-rain {
-    font-size: 0.68rem;
+    font-size: var(--fs-2xs);
   }
 
   .wc-wind {
-    font-size: 0.62rem;
+    font-size: var(--fs-2xs);
     letter-spacing: -0.01em;
   }
 
   .wc-day {
-    font-size: 0.66rem;
+    font-size: var(--fs-2xs);
   }
 
   .wc-bar {
@@ -4660,7 +4720,7 @@ input[type="search"]:focus {
   }
 
   .hero-stat small {
-    font-size: 0.62rem;
+    font-size: var(--fs-2xs);
     line-height: 1.2;
   }
 
@@ -4730,11 +4790,11 @@ input[type="search"]:focus {
   }
 
   .day-name small {
-    font-size: 0.62rem;
+    font-size: var(--fs-2xs);
   }
 
   .day-rain {
-    font-size: 0.66rem;
+    font-size: var(--fs-2xs);
     gap: 1px;
     padding-left: 2px;
   }
@@ -4754,6 +4814,7 @@ input[type="search"]:focus {
 
   .modal {
     border-radius: 20px;
+    max-height: 92vh;
     max-height: 92dvh;
   }
 
@@ -4798,7 +4859,7 @@ input[type="search"]:focus {
 
   .icon-card {
     padding: 7px 3px 5px;
-    font-size: 0.6rem;
+    font-size: var(--fs-2xs);
   }
 
   .units-grid {
@@ -4806,7 +4867,7 @@ input[type="search"]:focus {
   }
 
   .footer {
-    font-size: 0.7rem;
+    font-size: var(--fs-xs);
   }
 
   .footer-links span {
@@ -4848,4 +4909,180 @@ input[type="search"]:focus {
     grid-template-columns: 56px 34px 38px 28px minmax(0, 1fr) 28px 12px;
     gap: 5px;
   }
+}
+
+/* ----------------------------- accessibility ----------------------------- */
+
+/* Small controls keep their look but reach a 48dp hit area. */
+.icon-btn,
+.tab,
+.hero-radar,
+.alert-close {
+  position: relative;
+}
+
+.icon-btn::after,
+.tab::after,
+.hero-radar::after,
+.clear-btn::after,
+.alert-close::after {
+  content: "";
+  position: absolute;
+}
+
+.icon-btn::after {
+  inset: -5px;
+}
+
+.tab::after {
+  inset: -7px 0;
+}
+
+.hero-radar::after {
+  inset: -9px 0;
+}
+
+.clear-btn::after {
+  inset: -10px;
+}
+
+.alert-close::after {
+  inset: -12px;
+}
+
+@media (max-width: 640px) {
+  .icon-btn::after {
+    inset: -7px;
+  }
+}
+
+.seg {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.btn {
+  min-height: 48px;
+}
+
+.history-tab,
+.radar-layer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.place-item {
+  padding-block: 14px;
+}
+
+.place-pill {
+  position: relative;
+}
+
+.place-pill::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.locate-btn {
+  min-height: 48px;
+}
+
+/* One clear button, our own: hide the native WebKit one. */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Keep the hero temperature readable when the OS forces its own colours. */
+@media (forced-colors: active) {
+  .hero-temp {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+/* Motion off also stops the decorative loops outside the animated scene. */
+[data-motion="off"] .hero-live i,
+[data-motion="off"] .sk-line,
+[data-motion="off"] .sk-card,
+[data-motion="off"] .place-skeleton span,
+[data-motion="off"] .view {
+  animation: none;
+}
+
+/* Old WebViews without color-mix(): keep the layout readable. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .alert-banner {
+    border-color: var(--border-strong);
+  }
+
+  .hero-radar {
+    background: var(--brand-soft);
+    border-color: var(--border-strong);
+  }
+
+  .hero-live i {
+    box-shadow: none;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hour-prob {
+    background: var(--icon-drop);
+  }
+
+  .wc-bar {
+    box-shadow: none;
+  }
+
+  .range[data-source="climate"] .range-fill {
+    background: var(--muted-2);
+  }
+}
+
+/* Touch devices pay for backdrop blur on every scroll frame, whatever the
+   viewport width is. */
+@media (hover: none) and (pointer: coarse) and (min-width: 901px) {
+  .card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+  }
+}
+/* ------------------------------- feedback ------------------------------- */
+
+/* Pull-to-refresh indicator: grows with the finger, then snaps back. */
+.pull-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--muted);
+  transition: height 0.12s linear;
+}
+
+.pull-indicator svg {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.12s linear;
+}
+
+.empty-card {
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--muted);
 }

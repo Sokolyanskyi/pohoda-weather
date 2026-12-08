@@ -82,8 +82,9 @@ describe("icon packs and locales", () => {
     expect(LOCALES).toHaveLength(6);
   });
 
-  it("ships ten interface fonts", () => {
-    expect(FONTS).toHaveLength(10);
+  it("ships eleven interface fonts", () => {
+    expect(FONTS).toHaveLength(11);
+    expect(isFont("inter")).toBe(true);
     expect(isFont("system")).toBe(true);
     expect(isFont("grotesk")).toBe(true);
     expect(isFont("elegant")).toBe(true);

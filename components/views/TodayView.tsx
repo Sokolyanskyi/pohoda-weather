@@ -197,6 +197,7 @@ export function TodayView({ snapshot }: { snapshot: WeatherSnapshot }) {
                 motion={prefs.motion}
                 size={34}
               />
+              <span className="offscreen">{t(`cond.${hour.kind}` as MessageKey)}</span>
               <span className="hour-temp">{formatTemp(hour.temperature, prefs.temperature, locale, { withUnit: false })}</span>
               <span
                 className="hour-prob"

@@ -84,6 +84,7 @@ export const en = {
   "radar.layer.wind": "Wind",
   "radar.layer.temp": "Temperature",
   "radar.frame": "Weather radar for {place}",
+  "radar.timeout": "The map is taking too long to load.",
   "radar.loading": "Loading the map…",
   "radar.hint":
     "Use the timeline under the map: radar shows the last two hours and the next 30 minutes, forecast layers go up to ten days.",
@@ -187,6 +188,7 @@ export const en = {
   "place.empty": "No places found. Try another spelling.",
   "place.useLocation": "Use my location",
   "place.locating": "Finding your location…",
+  "place.recentEmpty": "Search for a city, or use your location.",
   "place.recent": "Recent places",
   "place.results": "Search results",
   "place.searchError": "Search failed. Try again.",
@@ -194,6 +196,7 @@ export const en = {
   "place.coords": "{lat}, {lon}",
   "place.myLocation": "My location",
 
+  "common.noData": "No data yet.",
   "common.loading": "Loading weather…",
   "common.error": "Something went wrong",
   "common.retry": "Try again",
@@ -233,6 +236,7 @@ export const en = {
   "cond.thunder": "Thunderstorm",
   "cond.hail": "Thunderstorm with hail",
 
+  "theme.system": "System",
   "theme.daylight": "Daylight",
   "style.liquid-glass": "Liquid Glass",
   "style.flat": "Flat",
@@ -243,6 +247,7 @@ export const en = {
   "style.claymorphism": "Claymorphism",
   "style.vaporwave": "Vaporwave",
   "style.minimalism": "Minimalism",
+  "font.inter": "Inter",
   "font.system": "System",
   "font.grotesk": "Grotesk",
   "font.geometric": "Geometric",

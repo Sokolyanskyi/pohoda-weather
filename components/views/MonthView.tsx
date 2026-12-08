@@ -13,6 +13,21 @@ export function MonthView({ snapshot }: { snapshot: WeatherSnapshot }) {
   const locale = prefs.locale;
   const [open, setOpen] = useState<string | null>(null);
   const days = snapshot.daily.slice(0, 30);
+
+  if (days.length === 0) {
+    return (
+      <div className="view view-month">
+        <div className="view-head">
+          <div>
+            <h2>{t("month.title")}</h2>
+          </div>
+        </div>
+        <section className="card empty-card">
+          <p>{t("common.noData")}</p>
+        </section>
+      </div>
+    );
+  }
   const forecast = days.filter((day) => day.source === "forecast");
   const climate = days.filter((day) => day.source === "climate");
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { usePrefs } from "@/lib/client/prefs";
 import type { Place } from "@/lib/types";
 import { Modal } from "./Modal";
@@ -75,6 +75,8 @@ export function RadarDialog({ open, onClose, place }: RadarDialogProps) {
   const { prefs, t } = usePrefs();
   const [layer, setLayer] = useState<RadarLayer>("radar");
   const [loading, setLoading] = useState(true);
+  const [timedOut, setTimedOut] = useState(false);
+  const layerRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const src = useMemo(
     () => buildUrl(layer, place, prefs.locale, prefs.wind, prefs.temperature),
@@ -82,8 +84,26 @@ export function RadarDialog({ open, onClose, place }: RadarDialogProps) {
   );
 
   useEffect(() => {
-    if (open) setLoading(true);
+    if (!open) return;
+    setLoading(true);
+    setTimedOut(false);
+    // No network or a blocked embed: never leave the spinner forever.
+    const timer = window.setTimeout(() => setTimedOut(true), 15_000);
+    return () => window.clearTimeout(timer);
   }, [open, src]);
+
+  const onLayerKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = LAYERS.length - 1;
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setLayer(LAYERS[next]);
+    layerRefs.current[next]?.focus();
+  };
 
   const external = `https://www.windy.com/${place.lat.toFixed(3)}/${place.lon.toFixed(3)}?${OVERLAY[layer].overlay},${place.lat.toFixed(3)},${place.lon.toFixed(3)},9`;
 
@@ -98,12 +118,17 @@ export function RadarDialog({ open, onClose, place }: RadarDialogProps) {
     >
       <div className="radar">
         <div className="radar-layers" role="tablist" aria-label={t("radar.layers")}>
-          {LAYERS.map((id) => (
+          {LAYERS.map((id, index) => (
             <button
               key={id}
+              ref={(node) => {
+                layerRefs.current[index] = node;
+              }}
               type="button"
               role="tab"
               aria-selected={layer === id}
+              tabIndex={layer === id ? 0 : -1}
+              onKeyDown={(event) => onLayerKey(event, index)}
               className="radar-layer"
               onClick={() => setLayer(id)}
             >
@@ -122,11 +147,23 @@ export function RadarDialog({ open, onClose, place }: RadarDialogProps) {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allow="fullscreen"
-            onLoad={() => setLoading(false)}
+            onLoad={() => {
+              setLoading(false);
+              setTimedOut(false);
+            }}
           />
           {loading ? (
             <div className="radar-loading" aria-live="polite">
-              {t("radar.loading")}
+              {timedOut ? (
+                <>
+                  {t("radar.timeout")}{" "}
+                  <a href={external} target="_blank" rel="noreferrer">
+                    {t("radar.openWindy")}
+                  </a>
+                </>
+              ) : (
+                t("radar.loading")
+              )}
             </div>
           ) : null}
         </div>

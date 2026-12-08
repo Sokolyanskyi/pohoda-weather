@@ -180,8 +180,8 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   },
   ember: {
     scheme: "dark",
-    barColor: "#140d09",
-    preview: { bg: "#140d09", card: "#241811", accent: "#fb923c", line: "#453023" },
+    barColor: "#150c07",
+    preview: { bg: "#150c07", card: "#241811", accent: "#fb923c", line: "#453023" },
   },
 };
 
@@ -228,8 +228,8 @@ export const THEME_INIT_SCRIPT = `(function(){try{var valid=${JSON.stringify(
   FONTS,
 )};var raw=localStorage.getItem(${JSON.stringify(
   PREFS_STORAGE_KEY,
-)});var t=null;var s=null;var f=null;try{var p=raw?JSON.parse(raw):null;t=p?p.theme:null;s=p?p.style:null;f=p?p.font:null;}catch(e){}if(!t||valid.indexOf(t)<0){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"daylight";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-scheme",dark[t]?"dark":"light");if(!s||styles.indexOf(s)<0){s=${JSON.stringify(
+)});var t=null;var s=null;var f=null;var l=null;var auto=false;try{var p=raw?JSON.parse(raw):null;t=p?p.theme:null;s=p?p.style:null;f=p?p.font:null;l=p&&p.locale?p.locale:null;auto=Boolean(p&&p.followSystem);}catch(e){}var darkMode=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(auto){t=darkMode?"midnight":"daylight";}else if(!t||valid.indexOf(t)<0){t=darkMode?"midnight":"daylight";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-scheme",dark[t]?"dark":"light");if(!s||styles.indexOf(s)<0){s=${JSON.stringify(
   DEFAULT_STYLE,
 )};}document.documentElement.setAttribute("data-style",s);if(!f||fonts.indexOf(f)<0){f=${JSON.stringify(
   DEFAULT_FONT,
-)};}document.documentElement.setAttribute("data-font",f);}catch(e){document.documentElement.setAttribute("data-theme","daylight");document.documentElement.setAttribute("data-scheme","light");document.documentElement.setAttribute("data-style","liquid-glass");document.documentElement.setAttribute("data-font","system");}})();`;
+)};}document.documentElement.setAttribute("data-font",f);if(l){document.documentElement.lang=l;}}catch(e){document.documentElement.setAttribute("data-theme","daylight");document.documentElement.setAttribute("data-scheme","light");document.documentElement.setAttribute("data-style","liquid-glass");document.documentElement.setAttribute("data-font","system");}})();`;

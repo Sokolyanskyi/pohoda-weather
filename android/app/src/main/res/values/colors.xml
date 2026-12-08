@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#0c1430</color>
+    <!-- Pohoda brand palette: launch and system bars use the midnight theme. -->
+    <color name="splash_background">#070c18</color>
+    <color name="colorPrimary">#2563eb</color>
+    <color name="colorPrimaryDark">#070c18</color>
+    <color name="colorAccent">#2563eb</color>
+    <color name="navigation_bar">#070c18</color>
 </resources>

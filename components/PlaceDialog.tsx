@@ -169,7 +169,9 @@ export function PlaceDialog({ open, onClose, onSelect }: PlaceDialogProps) {
               ))}
             </ul>
           </div>
-        ) : null
+        ) : (
+          <p className="hint">{t("place.recentEmpty")}</p>
+        )
       ) : (
         <div className="place-section">
           <h4>

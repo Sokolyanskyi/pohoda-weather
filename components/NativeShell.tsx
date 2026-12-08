@@ -21,12 +21,19 @@ function isNative(): boolean {
 export function NativeShell() {
   const { prefs } = usePrefs();
 
-  // Статус-бар в цвет фона темы, иконки — по контрасту фона.
+  // Статус-бар и навигационная панель в цвет фона темы, иконки — по контрасту.
   useEffect(() => {
     if (!isNative()) return;
     const bg = THEME_META[prefs.theme as ThemeId]?.barColor;
     if (!bg) return;
     const light = luminance(bg) > 0.6;
+    // Navigation bar (the bottom system bar): native bridge from MainActivity.
+    const bridge = (
+      window as {
+        AndroidTheme?: { setNavigationBar?: (color: string, lightIcons: boolean) => void };
+      }
+    ).AndroidTheme;
+    bridge?.setNavigationBar?.(bg, light);
     void (async () => {
       try {
         const { StatusBar, Style } = await import("@capacitor/status-bar");

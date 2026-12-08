@@ -86,6 +86,7 @@ export const de = {
   "radar.layer.wind": "Wind",
   "radar.layer.temp": "Temperatur",
   "radar.frame": "Wetterradar für {place}",
+  "radar.timeout": "Die Karte braucht zu lange zum Laden.",
   "radar.loading": "Karte wird geladen…",
   "radar.hint":
     "Die Zeit steuert die Leiste unter der Karte: Das Radar zeigt die letzten zwei Stunden und die nächsten 30 Minuten, Prognoseebenen bis zu zehn Tage.",
@@ -190,6 +191,7 @@ export const de = {
   "place.empty": "Keine Orte gefunden. Versuche eine andere Schreibweise.",
   "place.useLocation": "Meinen Standort verwenden",
   "place.locating": "Standort wird ermittelt…",
+  "place.recentEmpty": "Suche eine Stadt oder nutze deinen Standort.",
   "place.recent": "Letzte Orte",
   "place.results": "Suchergebnisse",
   "place.searchError": "Suche fehlgeschlagen. Versuche es erneut.",
@@ -197,6 +199,7 @@ export const de = {
   "place.coords": "{lat}, {lon}",
   "place.myLocation": "Mein Standort",
 
+  "common.noData": "Noch keine Daten.",
   "common.loading": "Wetter wird geladen…",
   "common.error": "Etwas ist schiefgelaufen",
   "common.retry": "Erneut versuchen",
@@ -236,6 +239,7 @@ export const de = {
   "cond.thunder": "Gewitter",
   "cond.hail": "Gewitter mit Hagel",
 
+  "theme.system": "System",
   "theme.daylight": "Tageslicht",
   "style.liquid-glass": "Liquid Glass",
   "style.flat": "Flach",
@@ -246,6 +250,7 @@ export const de = {
   "style.claymorphism": "Claymorphism",
   "style.vaporwave": "Vaporwave",
   "style.minimalism": "Minimalismus",
+  "font.inter": "Inter",
   "font.system": "System",
   "font.grotesk": "Grotesk",
   "font.geometric": "Geometrisch",

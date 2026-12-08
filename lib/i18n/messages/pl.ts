@@ -86,6 +86,7 @@ export const pl = {
   "radar.layer.wind": "Wiatr",
   "radar.layer.temp": "Temperatura",
   "radar.frame": "Radar opadów dla {place}",
+  "radar.timeout": "Mapa ładuje się zbyt długo.",
   "radar.loading": "Ładuję mapę…",
   "radar.hint":
     "Czas ustawisz na osi pod mapą: radar pokazuje ostatnie dwie godziny i najbliższe 30 minut, warstwy prognozy — do dziesięciu dni.",
@@ -190,6 +191,7 @@ export const pl = {
   "place.empty": "Nie znaleziono miejsc. Spróbuj innej pisowni.",
   "place.useLocation": "Użyj mojej lokalizacji",
   "place.locating": "Ustalanie lokalizacji…",
+  "place.recentEmpty": "Wyszukaj miasto lub użyj lokalizacji.",
   "place.recent": "Ostatnie miejsca",
   "place.results": "Wyniki wyszukiwania",
   "place.searchError": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
@@ -197,6 +199,7 @@ export const pl = {
   "place.coords": "{lat}, {lon}",
   "place.myLocation": "Moja lokalizacja",
 
+  "common.noData": "Brak danych.",
   "common.loading": "Ładowanie pogody…",
   "common.error": "Coś poszło nie tak",
   "common.retry": "Spróbuj ponownie",
@@ -236,6 +239,7 @@ export const pl = {
   "cond.thunder": "Burza",
   "cond.hail": "Burza z gradem",
 
+  "theme.system": "Systemowy",
   "theme.daylight": "Światło dnia",
   "style.liquid-glass": "Płynne szkło",
   "style.flat": "Płaski",
@@ -246,6 +250,7 @@ export const pl = {
   "style.claymorphism": "Klejomorfizm",
   "style.vaporwave": "Vaporwave",
   "style.minimalism": "Minimalizm",
+  "font.inter": "Inter",
   "font.system": "Systemowa",
   "font.grotesk": "Grotesk",
   "font.geometric": "Geometryczna",

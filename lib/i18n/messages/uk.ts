@@ -86,6 +86,7 @@ export const uk = {
   "radar.layer.wind": "Вітер",
   "radar.layer.temp": "Температура",
   "radar.frame": "Радар опадів для {place}",
+  "radar.timeout": "Карта завантажується надто довго.",
   "radar.loading": "Завантажую карту…",
   "radar.hint":
     "Час — на шкалі під картою: радар показує останні дві години й найближчі 30 хвилин, прогнозні шари — до десяти днів.",
@@ -190,6 +191,7 @@ export const uk = {
   "place.empty": "Нічого не знайдено. Спробуйте інше написання.",
   "place.useLocation": "Використати моє місце",
   "place.locating": "Визначаємо місце…",
+  "place.recentEmpty": "Знайдіть місто або скористайтеся геолокацією.",
   "place.recent": "Нещодавні місця",
   "place.results": "Результати пошуку",
   "place.searchError": "Не вдалося виконати пошук. Спробуйте ще раз.",
@@ -197,6 +199,7 @@ export const uk = {
   "place.coords": "{lat}, {lon}",
   "place.myLocation": "Моє місце",
 
+  "common.noData": "Даних ще немає.",
   "common.loading": "Завантаження погоди…",
   "common.error": "Щось пішло не так",
   "common.retry": "Спробувати ще раз",
@@ -236,6 +239,7 @@ export const uk = {
   "cond.thunder": "Гроза",
   "cond.hail": "Гроза з градом",
 
+  "theme.system": "Системна",
   "theme.daylight": "Денне світло",
   "style.liquid-glass": "Рідке скло",
   "style.flat": "Плаский",
@@ -246,6 +250,7 @@ export const uk = {
   "style.claymorphism": "Клейморфізм",
   "style.vaporwave": "Вейпорвейв",
   "style.minimalism": "Мінімалізм",
+  "font.inter": "Inter",
   "font.system": "Системний",
   "font.grotesk": "Гротеск",
   "font.geometric": "Геометричний",

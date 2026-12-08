@@ -119,6 +119,8 @@ export interface WeatherSnapshot {
 export interface Prefs {
   locale: string;
   theme: string;
+  /** Follow the OS light/dark setting instead of a fixed theme. */
+  followSystem: boolean;
   /** Look-and-feel layer (liquid-glass, flat, …) applied via html[data-style]. */
   style: string;
   /** Interface typeface (system, grotesk, …) applied via html[data-font]. */

@@ -5,7 +5,7 @@ import { ICON_PACKS, usePrefs, type IconPack } from "@/lib/client/prefs";
 import { APP_VERSION, REPO_URL } from "@/lib/config";
 import { LOCALES, LOCALE_META, type Locale, type MessageKey } from "@/lib/i18n";
 import { placeLabel, placeSecondary } from "@/lib/places";
-import { THEMES, THEME_META } from "@/lib/theme";
+import { THEMES, THEME_META, detectTheme } from "@/lib/theme";
 import { STYLES } from "@/lib/style";
 import { FONTS } from "@/lib/font";
 import type { PrecipUnit, PressureUnit, TemperatureUnit, WindUnit } from "@/lib/types";
@@ -124,7 +124,7 @@ export function SettingsDialog({
       <section className="settings-block">
         <SettingsToggle
           title={t("settings.appearance.theme")}
-          sub={t(`theme.${prefs.theme}` as MessageKey)}
+          sub={prefs.followSystem ? t("theme.system") : t(`theme.${prefs.theme}` as MessageKey)}
           open={themesOpen}
           controls="settings-themes"
           showLabel={t("settings.toggle.show")}
@@ -134,9 +134,32 @@ export function SettingsDialog({
         {themesOpen ? (
           <div id="settings-themes" className="settings-collapse">
             <div className="theme-grid" role="radiogroup" aria-label={t("a11y.theme")}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={prefs.followSystem}
+                className={prefs.followSystem ? "theme-card is-active" : "theme-card"}
+                onClick={() => update({ followSystem: true, theme: detectTheme() })}
+                style={{
+                  background: "var(--surface-2)",
+                  borderColor: prefs.followSystem ? "var(--brand)" : "var(--border)",
+                }}
+              >
+                <span className="theme-swatches" aria-hidden="true">
+                  <span style={{ background: "#eef3fa" }} />
+                  <span style={{ background: "#2563eb" }} />
+                  <span style={{ background: "#070c18" }} />
+                </span>
+                <span className="theme-name" style={{ color: "var(--text)" }}>
+                  {t("theme.system")}
+                </span>
+                <span className="theme-scheme" style={{ color: "var(--muted)" }}>
+                  auto
+                </span>
+              </button>
               {THEMES.map((theme) => {
                 const meta = THEME_META[theme];
-                const selected = prefs.theme === theme;
+                const selected = !prefs.followSystem && prefs.theme === theme;
                 return (
                   <button
                     key={theme}
@@ -144,7 +167,7 @@ export function SettingsDialog({
                     role="radio"
                     aria-checked={selected}
                     className={selected ? "theme-card is-active" : "theme-card"}
-                    onClick={() => update({ theme })}
+                    onClick={() => update({ theme, followSystem: false })}
                     style={{
                       background: meta.preview.bg,
                       borderColor: selected ? meta.preview.accent : meta.preview.line,

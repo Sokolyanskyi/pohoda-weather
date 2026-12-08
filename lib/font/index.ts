@@ -1,11 +1,12 @@
 /**
- * Fonts — ten hand-picked typefaces for the interface, all served from
- * operating-system font stacks: nothing is downloaded, so switching is instant
- * and works offline. Applied via html[data-font]; the "system" option is the
- * default stack declared on :root in globals.css.
+ * Fonts — the interface typeface plus ten system stacks. "inter" is the
+ * bundled variable font (public/fonts), the rest resolve to fonts already on
+ * the device. Applied via html[data-font]; "system" is the stack declared on
+ * :root in globals.css.
  */
 
 export const FONTS = [
+  "inter",
   "system",
   "grotesk",
   "geometric",
@@ -20,7 +21,7 @@ export const FONTS = [
 
 export type FontId = (typeof FONTS)[number];
 
-export const DEFAULT_FONT: FontId = "system";
+export const DEFAULT_FONT: FontId = "inter";
 
 const FONT_SET = new Set<string>(FONTS);
 

@@ -74,6 +74,66 @@ const GRASS = Array.from({ length: 24 }, (_, i) => {
   };
 });
 
+/* Snow caps are drawn, not stamped: a dome that follows the silhouette and a
+   scalloped lower edge with occasional drips, so no two caps read as a flat
+   white ellipse. Deterministic from the seed, so SSR and the client agree. */
+function snowCapPath(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  seed: number,
+  drip = 1,
+): string {
+  const bumps = Math.max(3, Math.round(rx / 2.3));
+  const step = (rx * 2) / bumps;
+  const peak = ry * (1.45 + ((seed * 7) % 4) / 14);
+  const parts = [
+    `M${(cx - rx).toFixed(1)} ${cy.toFixed(1)}`,
+    `C${(cx - rx * 0.62).toFixed(1)} ${(cy - peak).toFixed(1)} ${(cx - rx * 0.28).toFixed(1)} ${(cy - peak * 1.2).toFixed(1)} ${cx.toFixed(1)} ${(cy - peak * 1.08).toFixed(1)}`,
+    `C${(cx + rx * 0.32).toFixed(1)} ${(cy - peak * 1.16).toFixed(1)} ${(cx + rx * 0.64).toFixed(1)} ${(cy - peak * 0.9).toFixed(1)} ${(cx + rx).toFixed(1)} ${cy.toFixed(1)}`,
+  ];
+  for (let i = 0; i < bumps; i += 1) {
+    const x0 = cx + rx - i * step;
+    const x1 = x0 - step;
+    const wob = ((seed + i * 3) % 5) / 5;
+    const isDrip = i % 3 === 1;
+    const depth = isDrip ? (1.05 + wob * 1.5) * drip : 0.3 + wob * 0.5;
+    parts.push(
+      `Q${((x0 + x1) / 2).toFixed(1)} ${(cy + depth * 1.5).toFixed(1)} ${x1.toFixed(1)} ${(cy + wob * 0.25).toFixed(1)}`,
+    );
+  }
+  parts.push("Z");
+  return parts.join("");
+}
+
+/* One snow cap: a soft blue underside peeking out below the white body. */
+function SnowCap({
+  cx,
+  cy,
+  rx,
+  ry,
+  seed,
+  drip,
+}: {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  seed: number;
+  drip?: number;
+}) {
+  return (
+    <g className="wind-snowcap">
+      <path
+        className="wind-snowcap-shade"
+        d={snowCapPath(cx, cy + ry * 0.55, rx * 1.02, ry * 0.85, seed + 2, drip)}
+      />
+      <path className="wind-snowcap-body" d={snowCapPath(cx, cy, rx, ry, seed, drip)} />
+    </g>
+  );
+}
+
 export function WindCard({ current }: { current: CurrentWeather }) {
   const { prefs, t } = usePrefs();
   const speed = current.windSpeed ?? 0;
@@ -124,6 +184,13 @@ export function WindCard({ current }: { current: CurrentWeather }) {
       <div className="wind-body">
         <div className="wind-art" aria-hidden="true">
           <svg viewBox="0 0 200 150">
+            <defs>
+              <linearGradient id="windSnowGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="0.55" stopColor="#f1f7fd" />
+                <stop offset="1" stopColor="#cfdff2" />
+              </linearGradient>
+            </defs>
             <rect className="wind-veil" x="0" y="0" width="200" height="138" />
 
             {/* sky: sun / moon / clouds / fog / lightning */}
@@ -270,9 +337,9 @@ export function WindCard({ current }: { current: CurrentWeather }) {
                 <polygon className="wind-fir-t2" points="52,80 33,112 71,112" />
                 <polygon className="wind-fir-t3" points="52,102 30,136 74,136" />
                 <g className="wind-fir-snow">
-                  <ellipse cx="52" cy="61" rx="8" ry="2.6" />
-                  <ellipse cx="52" cy="83" rx="11" ry="3" />
-                  <ellipse cx="52" cy="105" rx="14" ry="3.4" />
+                  <SnowCap cx={52} cy={61.5} rx={8.6} ry={2.9} seed={3} drip={1.5} />
+                  <SnowCap cx={52} cy={83} rx={11.4} ry={3} seed={7} drip={1.2} />
+                  <SnowCap cx={52} cy={104.5} rx={14.6} ry={3.1} seed={11} drip={1} />
                 </g>
               </g>
             </g>
@@ -289,9 +356,9 @@ export function WindCard({ current }: { current: CurrentWeather }) {
                   <path className="wind-branch" d="M109 88C116 80 122 74 128 66" />
                   <path className="wind-branch" d="M108 80C108 70 107 62 106 52" />
                   <g className="wind-branch-snow">
-                    <ellipse cx="88" cy="74" rx="5" ry="1.8" />
-                    <ellipse cx="128" cy="64" rx="5" ry="1.8" />
-                    <ellipse cx="106" cy="50" rx="4.5" ry="1.8" />
+                    <SnowCap cx={88.5} cy={74.5} rx={5.2} ry={1.5} seed={23} drip={1.3} />
+                    <SnowCap cx={128.5} cy={64.5} rx={5.2} ry={1.5} seed={29} drip={1.2} />
+                    <SnowCap cx={106} cy={50.5} rx={4.8} ry={1.9} seed={31} drip={1.4} />
                   </g>
                 </g>
                 <g className="wind-crown">
@@ -301,9 +368,9 @@ export function WindCard({ current }: { current: CurrentWeather }) {
                   <ellipse cx="108" cy="80" rx="28" ry="19" />
                 </g>
                 <g className="wind-crown-snow">
-                  <ellipse cx="108" cy="27" rx="19" ry="7" />
-                  <ellipse cx="90" cy="48" rx="14" ry="5.5" />
-                  <ellipse cx="128" cy="46" rx="14" ry="5.5" />
+                  <SnowCap cx={108} cy={27} rx={19} ry={7} seed={13} drip={1.7} />
+                  <SnowCap cx={90} cy={48} rx={14} ry={5.2} seed={17} drip={1.3} />
+                  <SnowCap cx={128} cy={46} rx={14} ry={4.8} seed={19} drip={1.1} />
                 </g>
               </g>
             </g>
@@ -320,9 +387,9 @@ export function WindCard({ current }: { current: CurrentWeather }) {
                   <path className="wind-branch" d="M161 108C167 102 171 96 174 90" />
                   <path className="wind-branch" d="M160 102L160 88" />
                   <g className="wind-branch-snow">
-                    <ellipse cx="146" cy="92" rx="4" ry="1.6" />
-                    <ellipse cx="174" cy="88" rx="4" ry="1.6" />
-                    <ellipse cx="160" cy="86" rx="4" ry="1.6" />
+                    <SnowCap cx={146} cy={92.5} rx={4.2} ry={1.3} seed={47} drip={1} />
+                    <SnowCap cx={174} cy={88.5} rx={4.2} ry={1.3} seed={53} drip={1.1} />
+                    <SnowCap cx={160} cy={86.5} rx={4} ry={1.7} seed={59} drip={1.3} />
                   </g>
                 </g>
                 <g className="wind-crown wind-crown-b">
@@ -332,9 +399,9 @@ export function WindCard({ current }: { current: CurrentWeather }) {
                   <ellipse cx="160" cy="98" rx="18" ry="12" />
                 </g>
                 <g className="wind-crown-snow">
-                  <ellipse cx="160" cy="64" rx="13" ry="5" />
-                  <ellipse cx="148" cy="81" rx="9" ry="4" />
-                  <ellipse cx="172" cy="80" rx="9" ry="4" />
+                  <SnowCap cx={160} cy={64} rx={13} ry={4.8} seed={37} drip={1.4} />
+                  <SnowCap cx={148} cy={81} rx={8.6} ry={3.4} seed={41} drip={1.1} />
+                  <SnowCap cx={172} cy={80} rx={8.6} ry={3.1} seed={43} drip={1} />
                 </g>
               </g>
             </g>

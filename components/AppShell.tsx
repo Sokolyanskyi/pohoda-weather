@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { PrefsProvider, usePrefs } from "@/lib/client/prefs";
 import { NativeShell } from "./NativeShell";
 import { useWeather } from "@/lib/client/use-weather";
@@ -23,12 +23,21 @@ const TABS: TabId[] = ["today", "week", "month"];
 
 function Shell() {
   const { prefs, ready, iconPack, t, update, setPlace } = usePrefs();
-  const { data, error, loading, refreshing, fetchedAt, refresh } = useWeather(prefs, ready);
+  const { data, error, loading, refreshing, refresh } = useWeather(prefs, ready);
   const [tab, setTab] = useState<TabId>("today");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
   const [placesOpen, setPlacesOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "error" } | null>(null);
+  const [pull, setPull] = useState(0);
+  const appRef = useRef<HTMLDivElement>(null);
+  const pullStart = useRef<number | null>(null);
+  const pullValue = useRef(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const setPullValue = (value: number) => {
+    pullValue.current = value;
+    setPull(value);
+  };
 
   const providerName = useMemo(() => {
     if (!data) return "";
@@ -39,6 +48,11 @@ function Shell() {
   const showError = Boolean(error) && !data;
   const stale = Boolean(error) && Boolean(data);
 
+  // The motion preference also covers portaled dialogs, so it lives on <html>.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-motion", prefs.motion);
+  }, [prefs.motion]);
+
   // Offline shell: register the service worker in production builds only, so
   // it never fights the dev server's live reload.
   useEffect(() => {
@@ -46,6 +60,60 @@ function Shell() {
     if (!("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
+
+  // Pull-to-refresh: on a phone the refresh icon was the only way to reload.
+  useEffect(() => {
+    const node = appRef.current;
+    if (!node) return;
+    const onStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1 || window.scrollY > 0) {
+        pullStart.current = null;
+        return;
+      }
+      if (document.querySelector('[role="dialog"]')) return;
+      pullStart.current = event.touches[0].clientY;
+    };
+    const onMove = (event: TouchEvent) => {
+      if (pullStart.current === null) return;
+      if (window.scrollY > 0) {
+        pullStart.current = null;
+        setPullValue(0);
+        return;
+      }
+      const delta = event.touches[0].clientY - pullStart.current;
+      setPullValue(delta > 0 ? Math.min(72, delta * 0.5) : 0);
+    };
+    const onEnd = () => {
+      if (pullStart.current === null) return;
+      pullStart.current = null;
+      if (pullValue.current >= 56) refresh();
+      setPullValue(0);
+    };
+    node.addEventListener("touchstart", onStart, { passive: true });
+    node.addEventListener("touchmove", onMove, { passive: true });
+    node.addEventListener("touchend", onEnd);
+    node.addEventListener("touchcancel", onEnd);
+    return () => {
+      node.removeEventListener("touchstart", onStart);
+      node.removeEventListener("touchmove", onMove);
+      node.removeEventListener("touchend", onEnd);
+      node.removeEventListener("touchcancel", onEnd);
+    };
+  }, [refresh]);
+
+  // Roving tabindex for the tab strip: arrows, Home and End move between tabs.
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = TABS.length - 1;
+    let next: number | null = null;
+    if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    if (next === null) return;
+    event.preventDefault();
+    setTab(TABS[next]);
+    tabRefs.current[next]?.focus();
+  };
 
   useEffect(() => {
     if (!data) return;
@@ -83,10 +151,21 @@ function Shell() {
     : null;
 
   return (
-    <div className="app">
+    <div className="app" ref={appRef}>
       <WeatherScene kind={sceneKind} isDay={sceneDay} motion={prefs.motion} />
 
       <div className="shell">
+        {pull > 0 ? (
+          <div className="pull-indicator" style={{ height: pull }} aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              style={{ transform: `rotate(${Math.min(180, pull * 3)}deg)` }}
+            >
+              <path d="M20 11a8 8 0 1 0-2.3 6.4" />
+              <path d="M20 5v6h-6" />
+            </svg>
+          </div>
+        ) : null}
         <header className="topbar">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">
@@ -164,14 +243,19 @@ function Shell() {
           </div>
 
           <nav className="tabs" role="tablist" aria-label={t("a11y.tabs")}>
-            {TABS.map((id) => (
+            {TABS.map((id, index) => (
               <button
                 key={id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
                 type="button"
                 role="tab"
                 id={`tab-${id}`}
                 aria-selected={tab === id}
                 aria-controls={`panel-${id}`}
+                tabIndex={tab === id ? 0 : -1}
+                onKeyDown={(event) => onTabKey(event, index)}
                 className={tab === id ? "tab is-active" : "tab"}
                 onClick={() => setTab(id)}
               >
@@ -209,7 +293,7 @@ function Shell() {
           </div>
         </header>
 
-        <main className="content">
+        <main className="content" aria-busy={refreshing}>
           {stale ? (
             <div className="banner banner-warn" role="status">
               <span>{t("hero.stale")}</span>
@@ -308,9 +392,6 @@ function Shell() {
         onDone={() => setToast(null)}
       />
 
-      <span className="offscreen" aria-live="polite">
-        {refreshing ? t("common.loading") : fetchedAt ? t("refresh.done") : ""}
-      </span>
     </div>
   );
 }

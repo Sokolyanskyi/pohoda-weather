@@ -14,6 +14,21 @@ export function WeekView({ snapshot }: { snapshot: WeatherSnapshot }) {
   const [open, setOpen] = useState<string | null>(null);
   const days = snapshot.daily.slice(0, 7);
 
+  if (days.length === 0) {
+    return (
+      <div className="view view-week">
+        <div className="view-head">
+          <div>
+            <h2>{t("week.title")}</h2>
+          </div>
+        </div>
+        <section className="card empty-card">
+          <p>{t("common.noData")}</p>
+        </section>
+      </div>
+    );
+  }
+
   const globalMin = Math.min(...days.map((day) => day.min));
   const globalMax = Math.max(...days.map((day) => day.max));
   const warmest = days.reduce((best, day) => (day.max > best.max ? day : best), days[0]);

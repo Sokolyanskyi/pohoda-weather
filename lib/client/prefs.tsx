@@ -68,6 +68,7 @@ export function basePrefs(): Prefs {
   return {
     locale: "en",
     theme: "daylight",
+    followSystem: false,
     style: DEFAULT_STYLE,
     font: DEFAULT_FONT,
     iconPack: "duotone",
@@ -134,6 +135,8 @@ function normalize(input: unknown, fallback: Prefs): Prefs {
   return {
     locale: isLocale(raw.locale) ? raw.locale : fallback.locale,
     theme: isTheme(raw.theme) ? raw.theme : fallback.theme,
+    followSystem:
+      typeof raw.followSystem === "boolean" ? raw.followSystem : fallback.followSystem,
     style: isStyle(raw.style) ? raw.style : fallback.style,
     font: isFont(raw.font) ? raw.font : fallback.font,
     iconPack: isIconPack(raw.iconPack) ? raw.iconPack : fallback.iconPack,
@@ -218,6 +221,20 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const update = useCallback((patch: Partial<Prefs>) => {
     setPrefs((current) => ({ ...current, ...patch }));
   }, []);
+
+  // "System" theme: follow the OS light/dark setting live.
+  useEffect(() => {
+    if (!prefs.followSystem || typeof window === "undefined" || !window.matchMedia) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => update({ theme: media.matches ? "midnight" : "daylight" });
+    apply();
+    if (media.addEventListener) {
+      media.addEventListener("change", apply);
+      return () => media.removeEventListener("change", apply);
+    }
+    media.addListener(apply);
+    return () => media.removeListener(apply);
+  }, [prefs.followSystem, update]);
 
   const addRecentPlace = useCallback((place: Place) => {
     setPrefs((current) => ({
