@@ -2229,6 +2229,57 @@ svg {
   }
 }
 
+/* Tab switches slide through the View Transitions API (see AppShell): the
+   browser animates static, composited snapshots, so the slide stays smooth
+   no matter how heavy the view is. Direction comes from html[data-slide]. */
+html[data-vt] .view {
+  animation: none;
+}
+
+html[data-slide="next"]::view-transition-old(root) {
+  animation: page-out-next 0.32s var(--ease, ease-out) both;
+}
+
+html[data-slide="next"]::view-transition-new(root) {
+  animation: page-in-next 0.32s var(--ease, ease-out) both;
+}
+
+html[data-slide="prev"]::view-transition-old(root) {
+  animation: page-out-prev 0.32s var(--ease, ease-out) both;
+}
+
+html[data-slide="prev"]::view-transition-new(root) {
+  animation: page-in-prev 0.32s var(--ease, ease-out) both;
+}
+
+@keyframes page-out-next {
+  to {
+    opacity: 0;
+    transform: translateX(-32%);
+  }
+}
+
+@keyframes page-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(32%);
+  }
+}
+
+@keyframes page-out-prev {
+  to {
+    opacity: 0;
+    transform: translateX(32%);
+  }
+}
+
+@keyframes page-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-32%);
+  }
+}
+
 .view-head {
   display: flex;
   align-items: flex-end;

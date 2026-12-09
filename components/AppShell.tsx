@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { PrefsProvider, usePrefs } from "@/lib/client/prefs";
 import { NativeShell } from "./NativeShell";
 import { useWeather } from "@/lib/client/use-weather";
@@ -10,6 +11,7 @@ import { placeLabel } from "@/lib/places";
 import { formatTemp } from "@/lib/format";
 import { formatTime } from "@/lib/time";
 import type { TabId } from "@/lib/types";
+import { TABS, swipeTab } from "@/lib/client/swipe";
 import { PROVIDER_MAP } from "@/lib/weather/providers";
 import { PlaceDialog } from "./PlaceDialog";
 import { SettingsDialog } from "./SettingsDialog";
@@ -19,12 +21,25 @@ import { MonthView } from "./views/MonthView";
 import { TodayView } from "./views/TodayView";
 import { WeekView } from "./views/WeekView";
 
-const TABS: TabId[] = ["today", "week", "month"];
+// A swipe that starts inside a horizontally scrollable strip (hourly cards, week
+// chart) belongs to that strip, not to tab navigation.
+function inHorizontalScroller(target: EventTarget | null): boolean {
+  let node = target instanceof Element ? target : null;
+  while (node) {
+    if (node.scrollWidth > node.clientWidth) {
+      const overflowX = getComputedStyle(node).overflowX;
+      if (overflowX === "auto" || overflowX === "scroll") return true;
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
 
 function Shell() {
   const { prefs, ready, iconPack, t, update, setPlace } = usePrefs();
   const { data, error, loading, refreshing, refresh } = useWeather(prefs, ready);
   const [tab, setTab] = useState<TabId>("today");
+  const tabRef = useRef<TabId>(tab);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
   const [placesOpen, setPlacesOpen] = useState(false);
@@ -33,11 +48,37 @@ function Shell() {
   const appRef = useRef<HTMLDivElement>(null);
   const pullStart = useRef<number | null>(null);
   const pullValue = useRef(0);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const swipeLast = useRef<{ x: number; y: number } | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const setPullValue = (value: number) => {
     pullValue.current = value;
     setPull(value);
   };
+
+  // Tab switches cross-slide through the View Transitions API: the browser
+  // animates composited snapshots, so heavy views never stutter mid-gesture.
+  const goToTab = useCallback(
+    (next: TabId) => {
+      const current = tabRef.current;
+      if (next === current) return;
+      const apply = () => {
+        tabRef.current = next;
+        setTab(next);
+      };
+      if (prefs.motion === "off" || typeof document.startViewTransition !== "function") {
+        apply();
+        return;
+      }
+      // After the first transition the mount animation must not replay: its
+      // first frame (opacity 0) would be captured into the new snapshot.
+      document.documentElement.dataset.vt = "1";
+      document.documentElement.dataset.slide =
+        TABS.indexOf(next) > TABS.indexOf(current) ? "next" : "prev";
+      document.startViewTransition(() => flushSync(apply));
+    },
+    [prefs.motion],
+  );
 
   const providerName = useMemo(() => {
     if (!data) return "";
@@ -61,29 +102,45 @@ function Shell() {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
 
-  // Pull-to-refresh: on a phone the refresh icon was the only way to reload.
+  // Pull-to-refresh and tab swipes share one touch listener: the refresh icon
+  // was the only way to reload, and vertical vs horizontal gestures must not
+  // fight over the same touch.
   useEffect(() => {
     const node = appRef.current;
     if (!node) return;
     const onStart = (event: TouchEvent) => {
-      if (event.touches.length !== 1 || window.scrollY > 0) {
+      swipeStart.current = null;
+      if (event.touches.length !== 1 || document.querySelector('[role="dialog"]')) {
         pullStart.current = null;
         return;
       }
-      if (document.querySelector('[role="dialog"]')) return;
-      pullStart.current = event.touches[0].clientY;
+      const touch = event.touches[0];
+      if (!inHorizontalScroller(event.target)) {
+        swipeStart.current = { x: touch.clientX, y: touch.clientY };
+        swipeLast.current = swipeStart.current;
+      }
+      pullStart.current = window.scrollY > 0 ? null : touch.clientY;
     };
     const onMove = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (swipeStart.current && touch) swipeLast.current = { x: touch.clientX, y: touch.clientY };
       if (pullStart.current === null) return;
       if (window.scrollY > 0) {
         pullStart.current = null;
         setPullValue(0);
         return;
       }
-      const delta = event.touches[0].clientY - pullStart.current;
+      const delta = touch.clientY - pullStart.current;
       setPullValue(delta > 0 ? Math.min(72, delta * 0.5) : 0);
     };
     const onEnd = () => {
+      const start = swipeStart.current;
+      const last = swipeLast.current;
+      swipeStart.current = null;
+      swipeLast.current = null;
+      if (start && last) {
+        goToTab(swipeTab(tabRef.current, last.x - start.x, last.y - start.y));
+      }
       if (pullStart.current === null) return;
       pullStart.current = null;
       if (pullValue.current >= 56) refresh();
@@ -99,7 +156,7 @@ function Shell() {
       node.removeEventListener("touchend", onEnd);
       node.removeEventListener("touchcancel", onEnd);
     };
-  }, [refresh]);
+  }, [refresh, goToTab]);
 
   // Roving tabindex for the tab strip: arrows, Home and End move between tabs.
   const onTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -111,7 +168,7 @@ function Shell() {
     else if (event.key === "End") next = last;
     if (next === null) return;
     event.preventDefault();
-    setTab(TABS[next]);
+    goToTab(TABS[next]);
     tabRefs.current[next]?.focus();
   };
 
@@ -257,7 +314,7 @@ function Shell() {
                 tabIndex={tab === id ? 0 : -1}
                 onKeyDown={(event) => onTabKey(event, index)}
                 className={tab === id ? "tab is-active" : "tab"}
-                onClick={() => setTab(id)}
+                onClick={() => goToTab(id)}
               >
                 {t(`tab.${id}` as MessageKey)}
               </button>
