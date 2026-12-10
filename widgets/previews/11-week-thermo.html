@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №11 «Термометр недели»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .pw-head { display: flex; align-items: center; gap: 8px; }
+  .pw-head .w-place { flex: 1; }
+  .pw-title { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 700; }
+  .pw-body { display: flex; flex: 1; gap: 8px; margin-top: 7px; }
+  .pw-axis { width: 22px; display: flex; flex-direction: column; justify-content: space-between; padding: 23px 0 13px; flex: none; }
+  .pw-axis span { font-size: 9px; opacity: .38; font-variant-numeric: tabular-nums; text-align: right; }
+  .pw-days { flex: 1; display: flex; gap: 4px; }
+  .pw-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  .pw-day-label { font-size: 9px; opacity: .45; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .pw-day.today .pw-day-label { opacity: 1; }
+  .pw-max { font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: .85; }
+  .pw-min { font-size: 9.5px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: .45; }
+  .pw-track { position: relative; width: 100%; flex: 1; min-height: 46px; border-radius: 4px; }
+  .pw-track::after { content: ""; position: absolute; left: 0; right: 0; top: 33.3%; border-top: 1px dashed rgba(148,163,196,.28); pointer-events: none; }
+  .light .pw-track::after { border-top-color: rgba(85,99,122,.25); }
+  .dark .pw-track { background: rgba(255,255,255,.035); }
+  .light .pw-track { background: rgba(85,99,122,.05); }
+  .pw-day.today .pw-track { outline: 1px solid rgba(129,140,248,.35); outline-offset: 1px; }
+  .pw-band { position: absolute; left: 50%; transform: translateX(-50%); width: 8px; border-radius: 99px; background: linear-gradient(180deg, #fbbf24 0%, #38bdf8 55%, #818cf8 100%); }
+  .pw-day.today .pw-band { width: 10px; }
+  .pw-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid; }
+  .dark .pw-foot { border-color: rgba(255,255,255,.08); }
+  .light .pw-foot { border-color: var(--l-line); }
+  .pw-foot span { font-size: 9.5px; opacity: .5; }
+  .pw-foot b { font-size: 10px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .pw-foot .pw-r { margin-left: auto; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 11 из 15</span>
+  <h1>№11 «Термометр недели» <small>4×2 · одна шкала на семь дней</small></h1>
+  <p class="lede">
+    Семь дней на общей температурной шкале: сразу видно, где неделя проваливается в холод и где
+    выправляется. Колодка каждого дня — полоса от минимума до максимума в общем масштабе, сегодня
+    помечен рамкой. Тап по виджету открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 4×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight)</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android dark" style="width: 340px; height: 164px; padding: 11px 15px 8px;" data-tap="приложение">
+            <div class="pw-head">
+              <div class="w-place">Київ</div>
+              <span class="pw-title">Неделя</span>
+            </div>
+            <div class="pw-body">
+              <div class="pw-axis"><span>+4°</span><span>−2°</span><span>−8°</span></div>
+              <div class="pw-days">
+                <div class="pw-day today">
+                  <span class="pw-day-label">Ср</span>
+                  <span class="pw-max">+2°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 16.7%; bottom: 33.3%;"></div></div>
+                  <span class="pw-min">−4°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Чт</span>
+                  <span class="pw-max">+1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 25%;"></div></div>
+                  <span class="pw-min">−5°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Пт</span>
+                  <span class="pw-max">0°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 33.3%; bottom: 8.4%;"></div></div>
+                  <span class="pw-min">−7°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Сб</span>
+                  <span class="pw-max">−1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 41.7%; bottom: 0;"></div></div>
+                  <span class="pw-min">−8°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Вс</span>
+                  <span class="pw-max">+1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 16.7%;"></div></div>
+                  <span class="pw-min">−6°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Пн</span>
+                  <span class="pw-max">+3°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 8.3%; bottom: 41.7%;"></div></div>
+                  <span class="pw-min">−3°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Вт</span>
+                  <span class="pw-max">+4°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 0; bottom: 50%;"></div></div>
+                  <span class="pw-min">−2°</span>
+                </div>
+              </div>
+            </div>
+            <div class="pw-foot">
+              <span>самая холодная</span><b>Сб, −8°</b>
+              <span class="pw-r">перелом к теплу в пн</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="width: 376px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android light" style="width: 340px; height: 164px; padding: 11px 15px 8px;" data-tap="приложение">
+            <div class="pw-head">
+              <div class="w-place">Київ</div>
+              <span class="pw-title">Неделя</span>
+            </div>
+            <div class="pw-body">
+              <div class="pw-axis"><span>+4°</span><span>−2°</span><span>−8°</span></div>
+              <div class="pw-days">
+                <div class="pw-day today">
+                  <span class="pw-day-label">Ср</span>
+                  <span class="pw-max">+2°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 16.7%; bottom: 33.3%;"></div></div>
+                  <span class="pw-min">−4°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Чт</span>
+                  <span class="pw-max">+1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 25%;"></div></div>
+                  <span class="pw-min">−5°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Пт</span>
+                  <span class="pw-max">0°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 33.3%; bottom: 8.4%;"></div></div>
+                  <span class="pw-min">−7°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Сб</span>
+                  <span class="pw-max">−1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 41.7%; bottom: 0;"></div></div>
+                  <span class="pw-min">−8°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Вс</span>
+                  <span class="pw-max">+1°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 16.7%;"></div></div>
+                  <span class="pw-min">−6°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Пн</span>
+                  <span class="pw-max">+3°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 8.3%; bottom: 41.7%;"></div></div>
+                  <span class="pw-min">−3°</span>
+                </div>
+                <div class="pw-day">
+                  <span class="pw-day-label">Вт</span>
+                  <span class="pw-max">+4°</span>
+                  <div class="pw-track"><div class="pw-band" style="top: 0; bottom: 50%;"></div></div>
+                  <span class="pw-min">−2°</span>
+                </div>
+              </div>
+            </div>
+            <div class="pw-foot">
+              <span>самая холодная</span><b>Сб, −8°</b>
+              <span class="pw-r">перелом к теплу в пн</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows dark" style="height: 186px" data-tap="приложение">
+        <div class="pw-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="pw-title">Неделя</span>
+        </div>
+        <div class="pw-body">
+          <div class="pw-axis"><span>+4°</span><span>−2°</span><span>−8°</span></div>
+          <div class="pw-days">
+            <div class="pw-day today">
+              <span class="pw-day-label">Ср</span>
+              <span class="pw-max">+2°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 16.7%; bottom: 33.3%;"></div></div>
+              <span class="pw-min">−4°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Чт</span>
+              <span class="pw-max">+1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 25%;"></div></div>
+              <span class="pw-min">−5°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Пт</span>
+              <span class="pw-max">0°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 33.3%; bottom: 8.4%;"></div></div>
+              <span class="pw-min">−7°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Сб</span>
+              <span class="pw-max">−1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 41.7%; bottom: 0;"></div></div>
+              <span class="pw-min">−8°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Вс</span>
+              <span class="pw-max">+1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 16.7%;"></div></div>
+              <span class="pw-min">−6°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Пн</span>
+              <span class="pw-max">+3°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 8.3%; bottom: 41.7%;"></div></div>
+              <span class="pw-min">−3°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Вт</span>
+              <span class="pw-max">+4°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 0; bottom: 50%;"></div></div>
+              <span class="pw-min">−2°</span>
+            </div>
+          </div>
+        </div>
+        <div class="pw-foot">
+          <span>самая холодная</span><b>Сб, −8°</b>
+          <span class="pw-r">перелом к теплу в пн</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows light" style="height: 186px" data-tap="приложение">
+        <div class="pw-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="pw-title">Неделя</span>
+        </div>
+        <div class="pw-body">
+          <div class="pw-axis"><span>+4°</span><span>−2°</span><span>−8°</span></div>
+          <div class="pw-days">
+            <div class="pw-day today">
+              <span class="pw-day-label">Ср</span>
+              <span class="pw-max">+2°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 16.7%; bottom: 33.3%;"></div></div>
+              <span class="pw-min">−4°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Чт</span>
+              <span class="pw-max">+1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 25%;"></div></div>
+              <span class="pw-min">−5°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Пт</span>
+              <span class="pw-max">0°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 33.3%; bottom: 8.4%;"></div></div>
+              <span class="pw-min">−7°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Сб</span>
+              <span class="pw-max">−1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 41.7%; bottom: 0;"></div></div>
+              <span class="pw-min">−8°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Вс</span>
+              <span class="pw-max">+1°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 25%; bottom: 16.7%;"></div></div>
+              <span class="pw-min">−6°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Пн</span>
+              <span class="pw-max">+3°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 8.3%; bottom: 41.7%;"></div></div>
+              <span class="pw-min">−3°</span>
+            </div>
+            <div class="pw-day">
+              <span class="pw-day-label">Вт</span>
+              <span class="pw-max">+4°</span>
+              <div class="pw-track"><div class="pw-band" style="top: 0; bottom: 50%;"></div></div>
+              <span class="pw-min">−2°</span>
+            </div>
+          </div>
+        </div>
+        <div class="pw-foot">
+          <span>самая холодная</span><b>Сб, −8°</b>
+          <span class="pw-r">перелом к теплу в пн</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Минимум и максимум на семь дней</li>
+        <li>Общая шкала с подписями по краям</li>
+        <li>Самый холодный день недели</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Колодки рисуются на Canvas в общем масштабе</li>
+        <li>Сегодня помечен рамкой</li>
+        <li>Тема и язык из приложения</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№11 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №12 «Аналоговые часы».
+  </div>
+</main>
+</body>
+</html>

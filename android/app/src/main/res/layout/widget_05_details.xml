@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- №5 «Подробности»: 4×2, 6 плиток метрик. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/w_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg_dark" />
+
+    <LinearLayout
+        android:id="@+id/w_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/w_place"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Київ"
+                android:textColor="#E8EEFC"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/w_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="Подробности"
+                android:textAllCaps="true"
+                android:textColor="#94A3C4"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="7dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/w_dtile1"
+                style="@style/WidgetDetailTile"
+                android:layout_marginEnd="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_wind" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel1"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="Ветер" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue1"
+                    style="@style/WidgetDetailValue"
+                    android:text="14 км/ч" />
+
+                <TextView
+                    android:id="@+id/w_dsub1"
+                    style="@style/WidgetDetailSub"
+                    android:text="СЗ · порывы 28" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/w_dtile2"
+                style="@style/WidgetDetailTile"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_humidity" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel2"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="Влажность" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue2"
+                    style="@style/WidgetDetailValue"
+                    android:text="86%" />
+
+                <TextView
+                    android:id="@+id/w_dsub2"
+                    style="@style/WidgetDetailSub"
+                    android:text="точка росы −4°" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/w_dtile3"
+                style="@style/WidgetDetailTile"
+                android:layout_marginStart="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_pressure" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel3"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="Давление" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue3"
+                    style="@style/WidgetDetailValue"
+                    android:text="1012 гПа" />
+
+                <TextView
+                    android:id="@+id/w_dsub3"
+                    style="@style/WidgetDetailSub"
+                    android:text="норма" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/w_dtile4"
+                style="@style/WidgetDetailTile"
+                android:layout_marginEnd="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_uv" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel4"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="УФ-индекс" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue4"
+                    style="@style/WidgetDetailValue"
+                    android:text="1" />
+
+                <TextView
+                    android:id="@+id/w_dsub4"
+                    style="@style/WidgetDetailSub"
+                    android:text="низкий" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/w_dtile5"
+                style="@style/WidgetDetailTile"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_eye" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel5"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="Видимость" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue5"
+                    style="@style/WidgetDetailValue"
+                    android:text="4 км" />
+
+                <TextView
+                    android:id="@+id/w_dsub5"
+                    style="@style/WidgetDetailSub"
+                    android:text="снег" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/w_dtile6"
+                style="@style/WidgetDetailTile"
+                android:layout_marginStart="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="11dp"
+                        android:layout_height="11dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_detail_cloud" />
+
+                    <TextView
+                        android:id="@+id/w_dlabel6"
+                        style="@style/WidgetDetailLabel"
+                        android:layout_marginStart="4dp"
+                        android:text="Облачность" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/w_dvalue6"
+                    style="@style/WidgetDetailValue"
+                    android:text="88%" />
+
+                <TextView
+                    android:id="@+id/w_dsub6"
+                    style="@style/WidgetDetailSub"
+                    android:text="пасмурно" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

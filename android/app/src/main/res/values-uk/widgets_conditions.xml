@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Сгенерировано widgets/scripts/gen-widget-strings.mjs из lib/i18n/messages/uk.ts -->
+<resources>
+    <string name="w_cond_clear">Ясно</string>
+    <string name="w_cond_partly">Мінлива хмарність</string>
+    <string name="w_cond_cloudy">Хмарно</string>
+    <string name="w_cond_overcast">Похмуро</string>
+    <string name="w_cond_fog">Туман</string>
+    <string name="w_cond_drizzle">Мряка</string>
+    <string name="w_cond_rain">Дощ</string>
+    <string name="w_cond_heavy_rain">Сильний дощ</string>
+    <string name="w_cond_snow">Сніг</string>
+    <string name="w_cond_sleet">Мокрий сніг</string>
+    <string name="w_cond_thunder">Гроза</string>
+    <string name="w_cond_hail">Гроза з градом</string>
+</resources>

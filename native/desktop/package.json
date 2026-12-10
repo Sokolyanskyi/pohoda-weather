@@ -1,0 +1,63 @@
+{
+  "name": "pohoda-weather-desktop",
+  "productName": "Pohoda",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pohoda — weather with desktop widgets (Windows)",
+  "author": "Sokolyanskyi",
+  "main": "main.mjs",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "predev": "node scripts/sync-assets.mjs",
+    "dev": "electron .",
+    "prepack": "node scripts/sync-assets.mjs && node scripts/patch-nsis.mjs",
+    "pack": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "ua.sokolyanskyi.pohoda",
+    "productName": "Pohoda",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.mjs",
+      "preload.cjs",
+      "renderer/**/*",
+      "widget/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../../out",
+        "to": "web-out"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Pohoda",
+      "artifactName": "Pohoda-${version}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Pohoda-${version}-Portable.${ext}"
+    }
+  }
+}

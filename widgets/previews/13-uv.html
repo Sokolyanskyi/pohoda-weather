@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №13 «УФ-индекс»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .uv.w.android { width: 190px; height: 88px; padding: 10px 12px 8px; }
+  .uv-head { display: flex; align-items: baseline; gap: 5px; }
+  .uv-num { font-size: 24px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .uv-cap { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; opacity: .5; font-weight: 700; }
+  .uv-level { margin-left: auto; font-size: 10px; font-weight: 600; }
+  .uv-bar { position: relative; height: 6px; border-radius: 99px; margin-top: 7px; background: linear-gradient(90deg, #38bdf8 0%, #22c55e 22%, #fbbf24 45%, #f97316 66%, #ef4444 84%, #a855f7 100%); }
+  .uv-mark { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px rgba(15,23,42,.55); }
+  .light .uv-mark { box-shadow: 0 0 0 2px rgba(226,232,240,.9); }
+  .uv-scale { display: flex; justify-content: space-between; margin-top: 3px; }
+  .uv-scale span { font-size: 8px; opacity: .35; font-variant-numeric: tabular-nums; }
+  .uv-foot { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 9.5px; }
+  .uv-foot span { opacity: .55; }
+  .uv-foot b { font-weight: 600; opacity: .95; }
+  .uv-foot .uv-r { margin-left: auto; opacity: .5; }
+  .uv.w.windows { width: 240px; height: 96px; padding: 12px 14px 10px; }
+  .uv.w.windows .uv-num { font-size: 28px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 13 из 15</span>
+  <h1>№13 «УФ-индекс» <small>2×1 · шкала и защита</small></h1>
+  <p class="lede">
+    Компактный индикатор ультрафиолета: текущее значение, шкала от 0 до 11+ с маркером,
+    словесный уровень и подсказка по защите. Пик дня — в нижней строке.
+    Тап открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 2×1</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема · умеренный</span>
+      <div class="phone" style="width: 226px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android uv dark" data-tap="приложение">
+            <div class="uv-head">
+              <span class="uv-cap">УФ</span>
+              <span class="uv-num">3</span>
+              <span class="uv-level" style="color:#fbbf24;">умеренный</span>
+            </div>
+            <div class="uv-bar"><span class="uv-mark" style="left: 27.3%;"></span></div>
+            <div class="uv-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+            <div class="uv-foot"><span>макс</span><b>4 в 13:00</b><span class="uv-r">SPF 30</span></div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Тёмная тема · высокий</span>
+      <div class="phone" style="width: 226px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android uv dark" data-tap="приложение">
+            <div class="uv-head">
+              <span class="uv-cap">УФ</span>
+              <span class="uv-num">7</span>
+              <span class="uv-level" style="color:#f97316;">высокий</span>
+            </div>
+            <div class="uv-bar"><span class="uv-mark" style="left: 63.6%;"></span></div>
+            <div class="uv-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+            <div class="uv-foot"><span>макс</span><b>8 в 14:00</b><span class="uv-r">тень, SPF 50</span></div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="width: 226px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android uv light" data-tap="приложение">
+            <div class="uv-head">
+              <span class="uv-cap">УФ</span>
+              <span class="uv-num">3</span>
+              <span class="uv-level" style="color:#b45309;">умеренный</span>
+            </div>
+            <div class="uv-bar"><span class="uv-mark" style="left: 27.3%;"></span></div>
+            <div class="uv-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+            <div class="uv-foot"><span>макс</span><b>4 в 13:00</b><span class="uv-r">SPF 30</span></div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows uv dark" data-tap="приложение">
+        <div class="uv-head">
+          <span class="uv-cap">УФ</span>
+          <span class="uv-num">3</span>
+          <span class="uv-level" style="color:#fbbf24;">умеренный</span>
+        </div>
+        <div class="uv-bar"><span class="uv-mark" style="left: 27.3%;"></span></div>
+        <div class="uv-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+        <div class="uv-foot"><span>макс</span><b>4 в 13:00</b><span class="uv-r">SPF 30</span></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows uv light" data-tap="приложение">
+        <div class="uv-head">
+          <span class="uv-cap">УФ</span>
+          <span class="uv-num">3</span>
+          <span class="uv-level" style="color:#b45309;">умеренный</span>
+        </div>
+        <div class="uv-bar"><span class="uv-mark" style="left: 27.3%;"></span></div>
+        <div class="uv-scale"><span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span></div>
+        <div class="uv-foot"><span>макс</span><b>4 в 13:00</b><span class="uv-r">SPF 30</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>УФ сейчас и уровень словами</li>
+        <li>Пик дня и время</li>
+        <li>Подсказка по защите</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Цвет маркера совпадает с уровнем</li>
+        <li>Ночью — «0 · нет УФ»</li>
+        <li>Тема и язык из приложения</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№13 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №14 «Ветер».
+  </div>
+</main>
+</body>
+</html>

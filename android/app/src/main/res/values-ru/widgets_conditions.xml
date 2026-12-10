@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Сгенерировано widgets/scripts/gen-widget-strings.mjs из lib/i18n/messages/ru.ts -->
+<resources>
+    <string name="w_cond_clear">Ясно</string>
+    <string name="w_cond_partly">Переменная облачность</string>
+    <string name="w_cond_cloudy">Облачно</string>
+    <string name="w_cond_overcast">Пасмурно</string>
+    <string name="w_cond_fog">Туман</string>
+    <string name="w_cond_drizzle">Морось</string>
+    <string name="w_cond_rain">Дождь</string>
+    <string name="w_cond_heavy_rain">Сильный дождь</string>
+    <string name="w_cond_snow">Снег</string>
+    <string name="w_cond_sleet">Мокрый снег</string>
+    <string name="w_cond_thunder">Гроза</string>
+    <string name="w_cond_hail">Гроза с градом</string>
+</resources>

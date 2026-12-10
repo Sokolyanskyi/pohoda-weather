@@ -6,4 +6,5 @@
     <color name="colorPrimaryDark">#070c18</color>
     <color name="colorAccent">#2563eb</color>
     <color name="navigation_bar">#070c18</color>
+    <color name="widget_config_bg">#070C18</color>
 </resources>

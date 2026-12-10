@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №4 «Почасовой»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .hr-head { display: flex; align-items: baseline; gap: 8px; }
+  .hr-head .w-place { flex: 1; }
+  .hr-title { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 700; }
+  .hr-cols { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; flex: 1; margin-top: 8px; }
+  .hr-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 10px; padding: 4px 0; }
+  .hr-col.now { background: rgba(129, 140, 248, .16); box-shadow: inset 0 0 0 1px rgba(129,140,248,.35); }
+  .light .hr-col.now { background: rgba(37, 99, 235, .10); box-shadow: inset 0 0 0 1px rgba(37,99,235,.30); }
+  .hr-hour { font-size: 10px; font-weight: 700; opacity: .6; font-variant-numeric: tabular-nums; }
+  .hr-col.now .hr-hour { opacity: 1; color: #c3cdf8; }
+  .light .hr-col.now .hr-hour { color: #1d4ed8; }
+  .hr-icon { width: 24px; height: 24px; }
+  .hr-temp { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hr-pop { font-size: 9.5px; opacity: .55; font-variant-numeric: tabular-nums; }
+  .hr-pop.wet { opacity: 1; color: #38bdf8; font-weight: 700; }
+  .light .hr-pop.wet { color: #0284c7; }
+  .hr-col.win { gap: 4px; }
+  .hr-col.win .hr-icon { width: 28px; height: 28px; }
+  .hr-col.win .hr-temp { font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 4 из 15</span>
+  <h1>№4 «Почасовой» <small>4×2 · ближайшие 8 часов</small></h1>
+  <p class="lede">
+    Что будет в ближайшие часы: час, иконка, температура и вероятность осадков.
+    Текущий час подсвечен, а вероятность дождя/снега выделяется цветом от 50%.
+    Тап по виджету открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 4×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight)</span>
+      <div class="phone" style="width: 420px">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android dark" style="width: 340px; height: 150px; padding: 14px 16px 10px;">
+            <div class="hr-head">
+              <div class="w-place">Київ</div>
+              <span class="hr-title">Почасовой</span>
+            </div>
+            <div class="hr-cols">
+              <div class="hr-col now" data-tap="приложение">
+                <span class="hr-hour">14</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−2°</span>
+                <span class="hr-pop wet">60%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">15</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−2°</span>
+                <span class="hr-pop wet">55%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">16</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−3°</span>
+                <span class="hr-pop wet">70%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">17</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−4°</span>
+                <span class="hr-pop wet">80%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">18</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−4°</span>
+                <span class="hr-pop wet">75%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">19</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−3°</span>
+                <span class="hr-pop">40%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">20</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/></svg>
+                <span class="hr-temp">−1°</span>
+                <span class="hr-pop">10%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">21</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 22a14 14 0 1 0 8 24 12 12 0 0 1-8-24Z" fill="#c7d2fe"/></svg>
+                <span class="hr-temp">0°</span>
+                <span class="hr-pop">5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="width: 420px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android light" style="width: 340px; height: 150px; padding: 14px 16px 10px;">
+            <div class="hr-head">
+              <div class="w-place">Київ</div>
+              <span class="hr-title">Почасовой</span>
+            </div>
+            <div class="hr-cols">
+              <div class="hr-col now" data-tap="приложение">
+                <span class="hr-hour">14</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−2°</span>
+                <span class="hr-pop wet">60%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">15</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−2°</span>
+                <span class="hr-pop wet">55%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">16</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−3°</span>
+                <span class="hr-pop wet">70%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">17</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−4°</span>
+                <span class="hr-pop wet">80%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">18</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg>
+                <span class="hr-temp">−4°</span>
+                <span class="hr-pop wet">75%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">19</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg>
+                <span class="hr-temp">−3°</span>
+                <span class="hr-pop">40%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">20</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/></svg>
+                <span class="hr-temp">−1°</span>
+                <span class="hr-pop">10%</span>
+              </div>
+              <div class="hr-col" data-tap="приложение">
+                <span class="hr-hour">21</span>
+                <svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 22a14 14 0 1 0 8 24 12 12 0 0 1-8-24Z" fill="#94a3b8"/></svg>
+                <span class="hr-temp">0°</span>
+                <span class="hr-pop">5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows dark" style="height: 178px;">
+        <div class="hr-head">
+          <div class="w-place">Київ<small>Україна · обновлено 14:31</small></div>
+          <span class="hr-title">Почасовой</span>
+        </div>
+        <div class="hr-cols">
+          <div class="hr-col now win" data-tap="приложение"><span class="hr-hour">14</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−2°</span><span class="hr-pop wet">60%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">15</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−2°</span><span class="hr-pop wet">55%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">16</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−3°</span><span class="hr-pop wet">70%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">17</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−4°</span><span class="hr-pop wet">80%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">18</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−4°</span><span class="hr-pop wet">75%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">19</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/><g stroke="#7dd3fc"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−3°</span><span class="hr-pop">40%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">20</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/></svg><span class="hr-temp">−1°</span><span class="hr-pop">10%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">21</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 22a14 14 0 1 0 8 24 12 12 0 0 1-8-24Z" fill="#c7d2fe"/></svg><span class="hr-temp">0°</span><span class="hr-pop">5%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows light" style="height: 178px;">
+        <div class="hr-head">
+          <div class="w-place">Київ<small>Україна · обновлено 14:31</small></div>
+          <span class="hr-title">Почасовой</span>
+        </div>
+        <div class="hr-cols">
+          <div class="hr-col now win" data-tap="приложение"><span class="hr-hour">14</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−2°</span><span class="hr-pop wet">60%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">15</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−2°</span><span class="hr-pop wet">55%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">16</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−3°</span><span class="hr-pop wet">70%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">17</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−4°</span><span class="hr-pop wet">80%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">18</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M24 50l4 0M25 48l2 4M23 52l4-4M27 48l-4 4M36 52l4 0M37 50l2 4M35 54l4-4M39 50l-4 4"/></g></svg><span class="hr-temp">−4°</span><span class="hr-pop wet">75%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">19</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/><g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g></svg><span class="hr-temp">−3°</span><span class="hr-pop">40%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">20</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/></svg><span class="hr-temp">−1°</span><span class="hr-pop">10%</span></div>
+          <div class="hr-col win" data-tap="приложение"><span class="hr-hour">21</span><svg class="hr-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M41 22a14 14 0 1 0 8 24 12 12 0 0 1-8-24Z" fill="#94a3b8"/></svg><span class="hr-temp">0°</span><span class="hr-pop">5%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>8 ближайших часов: час, иконка, температура</li>
+        <li>Вероятность осадков, акцент от 50%</li>
+        <li>Текущий час подсвечен</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+        <li>Часы и дата в этом дизайне не выводятся</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Ширина 4 клетки, ресайз</li>
+        <li>Тема и язык из приложения</li>
+        <li>Android: RemoteViews; Windows: тот же дизайн</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№4 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №5 «Подробности».
+  </div>
+</main>
+</body>
+</html>

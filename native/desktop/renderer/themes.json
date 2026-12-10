@@ -1,0 +1,218 @@
+{
+ "daylight": {
+  "scheme": "light",
+  "bar": "#eef3fa",
+  "bg": "#eef3fa",
+  "card": "#ffffff",
+  "accent": "#2563eb",
+  "line": "#d7e2f2"
+ },
+ "sand": {
+  "scheme": "light",
+  "bar": "#f7f1e7",
+  "bg": "#f7f1e7",
+  "card": "#fffdf9",
+  "accent": "#b45309",
+  "line": "#e8dcc9"
+ },
+ "mint": {
+  "scheme": "light",
+  "bar": "#ecf6f1",
+  "bg": "#ecf6f1",
+  "card": "#ffffff",
+  "accent": "#0f766e",
+  "line": "#d3e8df"
+ },
+ "blossom": {
+  "scheme": "light",
+  "bar": "#fbf0f5",
+  "bg": "#fbf0f5",
+  "card": "#ffffff",
+  "accent": "#be185d",
+  "line": "#f0d7e3"
+ },
+ "midnight": {
+  "scheme": "dark",
+  "bar": "#070c18",
+  "bg": "#070c18",
+  "card": "#101a2c",
+  "accent": "#818cf8",
+  "line": "#22304d"
+ },
+ "graphite": {
+  "scheme": "dark",
+  "bar": "#0b0b0d",
+  "bg": "#0b0b0d",
+  "card": "#17171b",
+  "accent": "#a3e635",
+  "line": "#2c2c34"
+ },
+ "black": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#f4f4f5",
+  "line": "#262626"
+ },
+ "ink-red": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#ef4444",
+  "line": "#262626"
+ },
+ "ink-green": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#22c55e",
+  "line": "#262626"
+ },
+ "ink-blue": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#3b82f6",
+  "line": "#262626"
+ },
+ "ink-cyan": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#22d3ee",
+  "line": "#262626"
+ },
+ "ink-lime": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#a3e635",
+  "line": "#262626"
+ },
+ "ink-violet": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#a855f7",
+  "line": "#262626"
+ },
+ "ink-pink": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#ec4899",
+  "line": "#262626"
+ },
+ "ink-orange": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#f97316",
+  "line": "#262626"
+ },
+ "ink-gold": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#eab308",
+  "line": "#262626"
+ },
+ "ink-teal": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#14b8a6",
+  "line": "#262626"
+ },
+ "ink-indigo": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#6366f1",
+  "line": "#262626"
+ },
+ "ink-fuchsia": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#d946ef",
+  "line": "#262626"
+ },
+ "ink-viridian": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#0f9b8e",
+  "line": "#262626"
+ },
+ "ink-bronze": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#a16207",
+  "line": "#262626"
+ },
+ "ink-amber": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#f59e0b",
+  "line": "#262626"
+ },
+ "ink-mulberry": {
+  "scheme": "dark",
+  "bar": "#000000",
+  "bg": "#000000",
+  "card": "#0d0d0d",
+  "accent": "#8e4585",
+  "line": "#262626"
+ },
+ "aurora": {
+  "scheme": "dark",
+  "bar": "#04120f",
+  "bg": "#04120f",
+  "card": "#0c211d",
+  "accent": "#34d399",
+  "line": "#163b33"
+ },
+ "nebula": {
+  "scheme": "dark",
+  "bar": "#0c0818",
+  "bg": "#0c0818",
+  "card": "#191229",
+  "accent": "#c084fc",
+  "line": "#32224b"
+ },
+ "ocean": {
+  "scheme": "dark",
+  "bar": "#04121c",
+  "bg": "#04121c",
+  "card": "#0a2030",
+  "accent": "#22d3ee",
+  "line": "#14384c"
+ },
+ "ember": {
+  "scheme": "dark",
+  "bar": "#150c07",
+  "bg": "#150c07",
+  "card": "#241811",
+  "accent": "#fb923c",
+  "line": "#453023"
+ }
+}

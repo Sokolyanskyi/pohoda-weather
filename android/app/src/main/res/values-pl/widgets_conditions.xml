@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Сгенерировано widgets/scripts/gen-widget-strings.mjs из lib/i18n/messages/pl.ts -->
+<resources>
+    <string name="w_cond_clear">Bezchmurnie</string>
+    <string name="w_cond_partly">Częściowe zachmurzenie</string>
+    <string name="w_cond_cloudy">Zachmurzenie</string>
+    <string name="w_cond_overcast">Pochmurno</string>
+    <string name="w_cond_fog">Mgła</string>
+    <string name="w_cond_drizzle">Mżawka</string>
+    <string name="w_cond_rain">Deszcz</string>
+    <string name="w_cond_heavy_rain">Ulewa</string>
+    <string name="w_cond_snow">Śnieg</string>
+    <string name="w_cond_sleet">Deszcz ze śniegiem</string>
+    <string name="w_cond_thunder">Burza</string>
+    <string name="w_cond_hail">Burza z gradem</string>
+</resources>

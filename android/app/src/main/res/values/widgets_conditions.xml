@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Сгенерировано widgets/scripts/gen-widget-strings.mjs из lib/i18n/messages/en.ts -->
+<resources>
+    <string name="w_cond_clear">Clear sky</string>
+    <string name="w_cond_partly">Partly cloudy</string>
+    <string name="w_cond_cloudy">Cloudy</string>
+    <string name="w_cond_overcast">Overcast</string>
+    <string name="w_cond_fog">Fog</string>
+    <string name="w_cond_drizzle">Drizzle</string>
+    <string name="w_cond_rain">Rain</string>
+    <string name="w_cond_heavy_rain">Heavy rain</string>
+    <string name="w_cond_snow">Snow</string>
+    <string name="w_cond_sleet">Sleet</string>
+    <string name="w_cond_thunder">Thunderstorm</string>
+    <string name="w_cond_hail">Thunderstorm with hail</string>
+</resources>

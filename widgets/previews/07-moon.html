@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №7 «Луна»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .mn-head { display: flex; align-items: baseline; gap: 8px; }
+  .mn-head .w-place { flex: 1; }
+  .mn-title { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 700; }
+  .mn-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .mn-disc { width: 66px; height: 66px; position: relative; }
+  .mn-disc svg { width: 100%; height: 100%; display: block; }
+  .mn-phase { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; margin-top: 2px; }
+  .mn-foot { display: flex; align-items: center; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid; }
+  .dark .mn-foot { border-color: rgba(255,255,255,.08); }
+  .light .mn-foot { border-color: var(--l-line); }
+  .mn-foot span { font-size: 10px; opacity: .55; }
+  .mn-foot b { margin-left: auto; font-size: 10.5px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .mn-wide { display: flex; align-items: center; gap: 20px; flex: 1; }
+  .mn-wide .mn-disc { width: 84px; height: 84px; }
+  .mn-wide .mn-text { display: flex; flex-direction: column; gap: 5px; }
+  .mn-wide .mn-phase { font-size: 17px; margin: 0; }
+  .mn-wide .mn-meta { font-size: 12px; opacity: .6; }
+  .mn-wide .mn-next { font-size: 12px; opacity: .5; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 7 из 15</span>
+  <h1>№7 «Луна» <small>2×2 · фаза и освещённость</small></h1>
+  <p class="lede">
+    Фаза луны считается прямо на устройстве, без сети: диск с терминатором, название фазы,
+    процент освещённости и сколько дней до полнолуния или новолуния.
+    Тап по виджету открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 2×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight)</span>
+      <div class="phone">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android s2x2 dark" data-tap="приложение">
+            <div class="mn-head">
+              <div class="w-place">Київ</div>
+              <span class="mn-title">Луна</span>
+            </div>
+            <div class="mn-body">
+              <div class="mn-disc">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="30" fill="#818cf8" opacity=".07" />
+                  <circle cx="32" cy="32" r="25" fill="#141c2b" stroke="rgba(148,163,196,.25)" stroke-width="1" />
+                  <path d="M32 7 A25 25 0 0 0 32 57 Z" fill="#eef2f8" />
+                  <ellipse cx="32" cy="32" rx="10.6" ry="25" fill="#141c2b" />
+                  <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,196,.18)" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="mn-phase">Убывающий серп</div>
+            </div>
+            <div class="mn-foot"><span>освещено 29%</span><b>новолуние через 5 дн.</b></div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android s2x2 light" data-tap="приложение">
+            <div class="mn-head">
+              <div class="w-place">Київ</div>
+              <span class="mn-title">Луна</span>
+            </div>
+            <div class="mn-body">
+              <div class="mn-disc">
+                <svg viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="30" fill="#2563eb" opacity=".06" />
+                  <circle cx="32" cy="32" r="25" fill="#dbe3ef" stroke="rgba(85,99,122,.25)" stroke-width="1" />
+                  <path d="M32 7 A25 25 0 0 0 32 57 Z" fill="#fffdf6" />
+                  <ellipse cx="32" cy="32" rx="10.6" ry="25" fill="#dbe3ef" />
+                  <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(85,99,122,.18)" stroke-width="1" />
+                </svg>
+              </div>
+              <div class="mn-phase">Убывающий серп</div>
+            </div>
+            <div class="mn-foot"><span>освещено 29%</span><b>новолуние через 5 дн.</b></div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows dark" style="height: 178px" data-tap="приложение">
+        <div class="mn-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="mn-title">Луна</span>
+        </div>
+        <div class="mn-wide">
+          <div class="mn-disc">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="30" fill="#818cf8" opacity=".07" />
+              <circle cx="32" cy="32" r="25" fill="#141c2b" stroke="rgba(148,163,196,.25)" stroke-width="1" />
+              <path d="M32 7 A25 25 0 0 0 32 57 Z" fill="#eef2f8" />
+              <ellipse cx="32" cy="32" rx="10.6" ry="25" fill="#141c2b" />
+              <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,196,.18)" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="mn-text">
+            <div class="mn-phase">Убывающий серп</div>
+            <div class="mn-meta">Освещено 29% · фаза 0,82</div>
+            <div class="mn-next">Новолуние через 5 дней</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows light" style="height: 178px" data-tap="приложение">
+        <div class="mn-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="mn-title">Луна</span>
+        </div>
+        <div class="mn-wide">
+          <div class="mn-disc">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="30" fill="#2563eb" opacity=".06" />
+              <circle cx="32" cy="32" r="25" fill="#dbe3ef" stroke="rgba(85,99,122,.25)" stroke-width="1" />
+              <path d="M32 7 A25 25 0 0 0 32 57 Z" fill="#fffdf6" />
+              <ellipse cx="32" cy="32" rx="10.6" ry="25" fill="#dbe3ef" />
+              <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(85,99,122,.18)" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="mn-text">
+            <div class="mn-phase">Убывающий серп</div>
+            <div class="mn-meta">Освещено 29% · фаза 0,82</div>
+            <div class="mn-next">Новолуние через 5 дней</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Фаза, освещённость и возраст луны</li>
+        <li>До полнолуния / новолуния</li>
+        <li>Считается на устройстве, сеть не нужна</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Диск с терминатором для всех 8 фаз</li>
+        <li>Тема и язык из приложения</li>
+        <li>Android: Canvas-диск; Windows: SVG</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№7 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №8 «Осадки».
+  </div>
+</main>
+</body>
+</html>

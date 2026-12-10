@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №8 «Осадки»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .pc-head { display: flex; align-items: center; gap: 10px; }
+  .pc-head .w-place { flex: 1; }
+  .pc-body { display: flex; align-items: stretch; gap: 14px; flex: 1; margin-top: 8px; }
+  .pc-now { width: 104px; display: flex; flex-direction: column; justify-content: center; gap: 2px; flex: none; }
+  .dark .pc-now { border-right: 1px solid rgba(255,255,255,.08); }
+  .light .pc-now { border-right: 1px solid var(--l-line); }
+  .pc-rate { display: flex; align-items: baseline; gap: 3px; }
+  .pc-rate b { font-size: 27px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+  .pc-rate span { font-size: 10px; opacity: .6; font-weight: 600; }
+  .pc-kind { font-size: 11px; opacity: .62; margin-top: 3px; }
+  .pc-peak { font-size: 10px; opacity: .48; margin-top: 1px; }
+  .pc-bars { flex: 1; display: flex; align-items: flex-end; gap: 5px; padding-left: 2px; }
+  .pc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+  .pc-pop { font-size: 9.5px; font-variant-numeric: tabular-nums; opacity: .7; font-weight: 600; }
+  .pc-pop.peak { opacity: 1; }
+  .pc-track { width: 100%; height: 44px; display: flex; align-items: flex-end; border-radius: 3px; overflow: hidden; }
+  .dark .pc-track { background: rgba(255,255,255,.035); }
+  .light .pc-track { background: rgba(85,99,122,.055); }
+  .pc-fill { width: 100%; border-radius: 3px; background: linear-gradient(180deg, #7dd3fc, #38bdf8); }
+  .pc-fill.peak { background: linear-gradient(180deg, #a5b4fc, #6366f1); }
+  .pc-h { font-size: 9px; opacity: .45; font-variant-numeric: tabular-nums; }
+  .pc-foot { display: flex; align-items: center; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid; }
+  .dark .pc-foot { border-color: rgba(255,255,255,.08); }
+  .light .pc-foot { border-color: var(--l-line); }
+  .pc-foot span { font-size: 10px; opacity: .55; }
+  .pc-foot b { font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .pc-foot .pc-r { margin-left: auto; }
+  .pc-snow .pc-fill { background: linear-gradient(180deg, #e0e7ff, #a5b4fc); }
+  .pc-snow .pc-fill.peak { background: linear-gradient(180deg, #c7d2fe, #818cf8); }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 8 из 15</span>
+  <h1>№8 «Осадки» <small>4×2 · вероятность и интенсивность</small></h1>
+  <p class="lede">
+    Виджет целиком про дождь и снег: текущая интенсивность в мм/ч, вероятность по ближайшим часам
+    столбиками и сумма за сутки. Пик вероятности подсвечен отдельным цветом и подписан внизу.
+    Тап по виджету открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 4×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight) · дождь</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android dark" style="width: 340px; height: 150px; padding: 14px 16px 10px;" data-tap="приложение">
+            <div class="pc-head">
+              <div class="w-place">Київ</div>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/></svg>
+                Дождь
+              </span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-now">
+                <div class="pc-rate"><b>0,8</b><span>мм/ч</span></div>
+                <div class="pc-kind">слабый дождь</div>
+                <div class="pc-peak">пик 84% в 19:00</div>
+              </div>
+              <div class="pc-bars">
+                <div class="pc-col"><span class="pc-pop">20</span><div class="pc-track"><div class="pc-fill" style="height:20%"></div></div><span class="pc-h">14</span></div>
+                <div class="pc-col"><span class="pc-pop">35</span><div class="pc-track"><div class="pc-fill" style="height:35%"></div></div><span class="pc-h">15</span></div>
+                <div class="pc-col"><span class="pc-pop">55</span><div class="pc-track"><div class="pc-fill" style="height:55%"></div></div><span class="pc-h">16</span></div>
+                <div class="pc-col"><span class="pc-pop">72</span><div class="pc-track"><div class="pc-fill" style="height:72%"></div></div><span class="pc-h">17</span></div>
+                <div class="pc-col"><span class="pc-pop">68</span><div class="pc-track"><div class="pc-fill" style="height:68%"></div></div><span class="pc-h">18</span></div>
+                <div class="pc-col"><span class="pc-pop peak">84</span><div class="pc-track"><div class="pc-fill peak" style="height:84%"></div></div><span class="pc-h">19</span></div>
+                <div class="pc-col"><span class="pc-pop">45</span><div class="pc-track"><div class="pc-fill" style="height:45%"></div></div><span class="pc-h">20</span></div>
+                <div class="pc-col"><span class="pc-pop">28</span><div class="pc-track"><div class="pc-fill" style="height:28%"></div></div><span class="pc-h">21</span></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <span>за сутки</span><b>4,2 мм</b>
+              <span class="pc-r">дальше стихает</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Тёмная тема · снег</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android dark pc-snow" style="width: 340px; height: 150px; padding: 14px 16px 10px;" data-tap="приложение">
+            <div class="pc-head">
+              <div class="w-place">Київ</div>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4 7.5l16 9M20 7.5l-16 9"/></svg>
+                Снег
+              </span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-now">
+                <div class="pc-rate"><b>0,4</b><span>мм/ч</span></div>
+                <div class="pc-kind">слабый снег</div>
+                <div class="pc-peak">пик 91% в 17:00</div>
+              </div>
+              <div class="pc-bars">
+                <div class="pc-col"><span class="pc-pop">40</span><div class="pc-track"><div class="pc-fill" style="height:40%"></div></div><span class="pc-h">14</span></div>
+                <div class="pc-col"><span class="pc-pop">62</span><div class="pc-track"><div class="pc-fill" style="height:62%"></div></div><span class="pc-h">15</span></div>
+                <div class="pc-col"><span class="pc-pop">78</span><div class="pc-track"><div class="pc-fill" style="height:78%"></div></div><span class="pc-h">16</span></div>
+                <div class="pc-col"><span class="pc-pop peak">91</span><div class="pc-track"><div class="pc-fill peak" style="height:91%"></div></div><span class="pc-h">17</span></div>
+                <div class="pc-col"><span class="pc-pop">74</span><div class="pc-track"><div class="pc-fill" style="height:74%"></div></div><span class="pc-h">18</span></div>
+                <div class="pc-col"><span class="pc-pop">52</span><div class="pc-track"><div class="pc-fill" style="height:52%"></div></div><span class="pc-h">19</span></div>
+                <div class="pc-col"><span class="pc-pop">33</span><div class="pc-track"><div class="pc-fill" style="height:33%"></div></div><span class="pc-h">20</span></div>
+                <div class="pc-col"><span class="pc-pop">18</span><div class="pc-track"><div class="pc-fill" style="height:18%"></div></div><span class="pc-h">21</span></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <span>за сутки</span><b>2,6 мм</b>
+              <span class="pc-r">к ночи слабее</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="width: 376px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android light" style="width: 340px; height: 150px; padding: 14px 16px 10px;" data-tap="приложение">
+            <div class="pc-head">
+              <div class="w-place">Київ</div>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/></svg>
+                Дождь
+              </span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-now">
+                <div class="pc-rate"><b>0,8</b><span>мм/ч</span></div>
+                <div class="pc-kind">слабый дождь</div>
+                <div class="pc-peak">пик 84% в 19:00</div>
+              </div>
+              <div class="pc-bars">
+                <div class="pc-col"><span class="pc-pop">20</span><div class="pc-track"><div class="pc-fill" style="height:20%"></div></div><span class="pc-h">14</span></div>
+                <div class="pc-col"><span class="pc-pop">35</span><div class="pc-track"><div class="pc-fill" style="height:35%"></div></div><span class="pc-h">15</span></div>
+                <div class="pc-col"><span class="pc-pop">55</span><div class="pc-track"><div class="pc-fill" style="height:55%"></div></div><span class="pc-h">16</span></div>
+                <div class="pc-col"><span class="pc-pop">72</span><div class="pc-track"><div class="pc-fill" style="height:72%"></div></div><span class="pc-h">17</span></div>
+                <div class="pc-col"><span class="pc-pop">68</span><div class="pc-track"><div class="pc-fill" style="height:68%"></div></div><span class="pc-h">18</span></div>
+                <div class="pc-col"><span class="pc-pop peak">84</span><div class="pc-track"><div class="pc-fill peak" style="height:84%"></div></div><span class="pc-h">19</span></div>
+                <div class="pc-col"><span class="pc-pop">45</span><div class="pc-track"><div class="pc-fill" style="height:45%"></div></div><span class="pc-h">20</span></div>
+                <div class="pc-col"><span class="pc-pop">28</span><div class="pc-track"><div class="pc-fill" style="height:28%"></div></div><span class="pc-h">21</span></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <span>за сутки</span><b>4,2 мм</b>
+              <span class="pc-r">дальше стихает</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows dark" style="height: 190px" data-tap="приложение">
+        <div class="pc-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/></svg>
+            Дождь
+          </span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-now" style="width: 118px;">
+            <div class="pc-rate"><b>0,8</b><span>мм/ч</span></div>
+            <div class="pc-kind">слабый дождь</div>
+            <div class="pc-peak">пик 84% в 19:00</div>
+          </div>
+          <div class="pc-bars">
+            <div class="pc-col"><span class="pc-pop">20</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:20%"></div></div><span class="pc-h">14</span></div>
+            <div class="pc-col"><span class="pc-pop">35</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:35%"></div></div><span class="pc-h">15</span></div>
+            <div class="pc-col"><span class="pc-pop">55</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:55%"></div></div><span class="pc-h">16</span></div>
+            <div class="pc-col"><span class="pc-pop">72</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:72%"></div></div><span class="pc-h">17</span></div>
+            <div class="pc-col"><span class="pc-pop">68</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:68%"></div></div><span class="pc-h">18</span></div>
+            <div class="pc-col"><span class="pc-pop peak">84</span><div class="pc-track" style="height:56px"><div class="pc-fill peak" style="height:84%"></div></div><span class="pc-h">19</span></div>
+            <div class="pc-col"><span class="pc-pop">45</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:45%"></div></div><span class="pc-h">20</span></div>
+            <div class="pc-col"><span class="pc-pop">28</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:28%"></div></div><span class="pc-h">21</span></div>
+          </div>
+        </div>
+        <div class="pc-foot">
+          <span>за сутки</span><b>4,2 мм</b>
+          <span class="pc-r">дальше стихает</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows light" style="height: 190px" data-tap="приложение">
+        <div class="pc-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/></svg>
+            Дождь
+          </span>
+        </div>
+        <div class="pc-body">
+          <div class="pc-now" style="width: 118px;">
+            <div class="pc-rate"><b>0,8</b><span>мм/ч</span></div>
+            <div class="pc-kind">слабый дождь</div>
+            <div class="pc-peak">пик 84% в 19:00</div>
+          </div>
+          <div class="pc-bars">
+            <div class="pc-col"><span class="pc-pop">20</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:20%"></div></div><span class="pc-h">14</span></div>
+            <div class="pc-col"><span class="pc-pop">35</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:35%"></div></div><span class="pc-h">15</span></div>
+            <div class="pc-col"><span class="pc-pop">55</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:55%"></div></div><span class="pc-h">16</span></div>
+            <div class="pc-col"><span class="pc-pop">72</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:72%"></div></div><span class="pc-h">17</span></div>
+            <div class="pc-col"><span class="pc-pop">68</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:68%"></div></div><span class="pc-h">18</span></div>
+            <div class="pc-col"><span class="pc-pop peak">84</span><div class="pc-track" style="height:56px"><div class="pc-fill peak" style="height:84%"></div></div><span class="pc-h">19</span></div>
+            <div class="pc-col"><span class="pc-pop">45</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:45%"></div></div><span class="pc-h">20</span></div>
+            <div class="pc-col"><span class="pc-pop">28</span><div class="pc-track" style="height:56px"><div class="pc-fill" style="height:28%"></div></div><span class="pc-h">21</span></div>
+          </div>
+        </div>
+        <div class="pc-foot">
+          <span>за сутки</span><b>4,2 мм</b>
+          <span class="pc-r">дальше стихает</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Интенсивность сейчас, мм/ч</li>
+        <li>Вероятность по 8 ближайшим часам</li>
+        <li>Сумма за сутки и пик вероятности</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Дождь — голубые столбики, снег — сиреневые</li>
+        <li>Сухие сутки: «без осадков» вместо графика</li>
+        <li>Тема и язык из приложения</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№8 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №9 «Мини-полоса».
+  </div>
+</main>
+</body>
+</html>

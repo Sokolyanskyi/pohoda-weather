@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №9 «Мини-полоса»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .ms { flex-direction: row; align-items: center; gap: 9px; }
+  .ms-icon { width: 26px; height: 26px; flex: none; }
+  .ms-temp { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1; }
+  .ms-cond { font-size: 11.5px; opacity: .68; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ms-dot { width: 3px; height: 3px; border-radius: 50%; flex: none; }
+  .dark .ms-dot { background: rgba(148,163,196,.55); }
+  .light .ms-dot { background: rgba(85,99,122,.45); }
+  .ms-right { margin-left: auto; display: flex; align-items: center; gap: 9px; flex: none; }
+  .ms-range { font-size: 11px; opacity: .55; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ms-wind { display: flex; align-items: center; gap: 3px; font-size: 11px; opacity: .68; white-space: nowrap; }
+  .ms-wind svg { width: 12px; height: 12px; }
+  .ms-next { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; }
+  .ms-next svg { width: 11px; height: 11px; opacity: .6; }
+  .dark .ms-next { color: #c3cdf8; }
+  .light .ms-next { color: #1d4ed8; }
+  .ms-place { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+  .ms-sep { width: 1px; align-self: stretch; margin: 0 3px; }
+  .dark .ms-sep { background: rgba(255,255,255,.10); }
+  .light .ms-sep { background: var(--l-line); }
+  .ms.w.android { width: 340px; height: 64px; padding: 0 16px; }
+  .ms.w.windows { width: 380px; height: 56px; padding: 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 9 из 15</span>
+  <h1>№9 «Мини-полоса» <small>4×1 · одна строка</small></h1>
+  <p class="lede">
+    Самый компактный виджет: иконка, температура, состояние, диапазон дня и ветер в одну полосу.
+    Помещается над доком или между рядами иконок, ничего не перекрывает. Тап открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 4×1</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight)</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android ms dark" data-tap="приложение">
+            <svg class="ms-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44a10 10 0 0 1 0-20 14 14 0 0 1 26 3 8 8 0 0 1-1 17H20z" fill="rgba(148,163,196,.16)"/></svg>
+            <span class="ms-temp">−2°</span>
+            <span class="ms-cond">Облачно</span>
+            <span class="ms-dot"></span>
+            <span class="ms-range">0° / −5°</span>
+            <div class="ms-right">
+              <span class="ms-wind">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h12a3 3 0 1 0-3-3"/><path d="M3 16h9a3 3 0 1 1-3 3"/></svg>
+                3 м/с
+              </span>
+              <span class="ms-next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                −1°
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="width: 376px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android ms light" data-tap="приложение">
+            <svg class="ms-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44a10 10 0 0 1 0-20 14 14 0 0 1 26 3 8 8 0 0 1-1 17H20z" fill="rgba(85,99,122,.10)"/></svg>
+            <span class="ms-temp">−2°</span>
+            <span class="ms-cond">Облачно</span>
+            <span class="ms-dot"></span>
+            <span class="ms-range">0° / −5°</span>
+            <div class="ms-right">
+              <span class="ms-wind">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h12a3 3 0 1 0-3-3"/><path d="M3 16h9a3 3 0 1 1-3 3"/></svg>
+                3 м/с
+              </span>
+              <span class="ms-next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                −1°
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Вариант без ветра · короткий</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Android · если мало места</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android ms dark" data-tap="приложение">
+            <svg class="ms-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="11" fill="#fbbf24"/><g stroke="#fbbf24"><path d="M32 12v6M32 46v6M12 32h6M46 32h6M18 18l4 4M42 42l4 4M46 18l-4 4M22 42l-4 4"/></g></svg>
+            <span class="ms-temp">+7°</span>
+            <span class="ms-cond">Ясно</span>
+            <span class="ms-dot"></span>
+            <span class="ms-range">9° / 2°</span>
+            <div class="ms-right">
+              <span class="ms-next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+                +9°
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · полоса</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows ms dark" data-tap="приложение">
+        <span class="ms-place">Київ</span>
+        <span class="ms-sep"></span>
+        <svg class="ms-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44a10 10 0 0 1 0-20 14 14 0 0 1 26 3 8 8 0 0 1-1 17H20z" fill="rgba(148,163,196,.16)"/></svg>
+        <span class="ms-temp">−2°</span>
+        <span class="ms-cond">Облачно</span>
+        <span class="ms-dot"></span>
+        <span class="ms-range">0° / −5°</span>
+        <div class="ms-right">
+          <span class="ms-wind">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h12a3 3 0 1 0-3-3"/><path d="M3 16h9a3 3 0 1 1-3 3"/></svg>
+            3 м/с
+          </span>
+          <span class="ms-next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            −1°
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows ms light" data-tap="приложение">
+        <span class="ms-place">Київ</span>
+        <span class="ms-sep"></span>
+        <svg class="ms-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44a10 10 0 0 1 0-20 14 14 0 0 1 26 3 8 8 0 0 1-1 17H20z" fill="rgba(85,99,122,.10)"/></svg>
+        <span class="ms-temp">−2°</span>
+        <span class="ms-cond">Облачно</span>
+        <span class="ms-dot"></span>
+        <span class="ms-range">0° / −5°</span>
+        <div class="ms-right">
+          <span class="ms-wind">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h12a3 3 0 1 0-3-3"/><path d="M3 16h9a3 3 0 1 1-3 3"/></svg>
+            3 м/с
+          </span>
+          <span class="ms-next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+            −1°
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Температура и состояние сейчас</li>
+        <li>Диапазон дня</li>
+        <li>Ветер и температура через час</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Узкий экран: ветер скрывается первым</li>
+        <li>Ещё уже: остаются иконка, температура, состояние</li>
+        <li>Тема и язык из приложения</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№9 на одобрение.</b> Подтвердите — реализую на Android и Windows, затем покажу превью №10 «День подробно».
+  </div>
+</main>
+</body>
+</html>

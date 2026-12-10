@@ -12,6 +12,10 @@ next-env.d.ts
 /build
 /dist
 
+# native desktop (Electron)
+/native/desktop/node_modules/
+/native/desktop/dist/
+
 # android (Capacitor)
 /android/keystore/
 /.apk-build/

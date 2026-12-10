@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №15 «Ночь»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .nt.w.android { width: 340px; height: 164px; padding: 13px 15px 10px; }
+  .nt-head { display: flex; align-items: center; gap: 8px; }
+  .nt-head .w-place { flex: 1; }
+  .nt-title { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; font-weight: 700; }
+  .nt-body { display: flex; align-items: center; gap: 14px; flex: 1; margin-top: 4px; }
+  .nt-moon { width: 62px; height: 62px; flex: none; border-radius: 50%; position: relative; overflow: hidden; }
+  .nt-moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .nt-moon.dark-bg { background: radial-gradient(circle at 34% 32%, #f8fafc 0%, #dbe3f0 58%, #b9c4d8 100%); }
+  .nt-moon.dark-bg .shade { position: absolute; inset: 0; border-radius: 50%; background: rgba(9,17,31,.92); transform: translateX(-52%); }
+  .nt-moon.light-bg { background: radial-gradient(circle at 34% 32%, #e9eff8 0%, #ccd6e6 58%, #b0bcd2 100%); }
+  .nt-moon.light-bg .shade { position: absolute; inset: 0; border-radius: 50%; background: rgba(240,244,251,.97); transform: translateX(-52%); }
+  .nt-mid { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .nt-temp { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .nt-cond { font-size: 11px; opacity: .6; }
+  .nt-phase { font-size: 10px; opacity: .45; }
+  .nt-side { display: flex; flex-direction: column; gap: 6px; text-align: right; flex: none; }
+  .nt-side b { font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 700; display: block; }
+  .nt-side span { font-size: 8.5px; text-transform: uppercase; letter-spacing: .06em; opacity: .45; font-weight: 700; display: block; }
+  .nt-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid; }
+  .dark .nt-foot { border-color: rgba(255,255,255,.08); }
+  .light .nt-foot { border-color: var(--l-line); }
+  .nt-foot span { font-size: 9.5px; opacity: .5; }
+  .nt-foot b { font-size: 10px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .nt-foot .nt-r { margin-left: auto; }
+  .nt.w.windows { height: 188px; }
+  .nt.w.windows .nt-moon { width: 72px; height: 72px; }
+  .nt.w.windows .nt-temp { font-size: 34px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 15 из 15</span>
+  <h1>№15 «Ночь» <small>4×2 · ночная карточка</small></h1>
+  <p class="lede">
+    Виджет для тёмного времени: фаза луны, ночная температура, состояние и время до рассвета.
+    Днём показывает закат вместо рассвета. Тап открывает приложение.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 4×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема · ночь</span>
+      <div class="phone" style="width: 376px;">
+        <div class="screen single" style="--gap-bg: #0a1120;">
+          <div class="w android nt dark" data-tap="приложение">
+            <div class="nt-head">
+              <div class="w-place">Київ</div>
+              <span class="nt-title">Ночь</span>
+            </div>
+            <div class="nt-body">
+              <div class="nt-moon dark-bg"><div class="shade"></div></div>
+              <div class="nt-mid">
+                <span class="nt-temp">−4°</span>
+                <span class="nt-cond">Ясно</span>
+                <span class="nt-phase">растущая луна · 68%</span>
+              </div>
+              <div class="nt-side">
+                <div><b>06:41</b><span>рассвет</span></div>
+                <div><b>7 ч 52</b><span>до утра</span></div>
+              </div>
+            </div>
+            <div class="nt-foot">
+              <span>ощущается</span><b>−7°</b>
+              <span class="nt-r">ветер 3 м/с</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight) · перед рассветом</span>
+      <div class="phone" style="width: 376px; background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android nt light" data-tap="приложение">
+            <div class="nt-head">
+              <div class="w-place">Київ</div>
+              <span class="nt-title">Ночь</span>
+            </div>
+            <div class="nt-body">
+              <div class="nt-moon light-bg"><div class="shade"></div></div>
+              <div class="nt-mid">
+                <span class="nt-temp">−4°</span>
+                <span class="nt-cond">Ясно</span>
+                <span class="nt-phase">растущая луна · 68%</span>
+              </div>
+              <div class="nt-side">
+                <div><b>06:41</b><span>рассвет</span></div>
+                <div><b>7 ч 52</b><span>до утра</span></div>
+              </div>
+            </div>
+            <div class="nt-foot">
+              <span>ощущается</span><b>−7°</b>
+              <span class="nt-r">ветер 3 м/с</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows nt dark" data-tap="приложение">
+        <div class="nt-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="nt-title">Ночь</span>
+        </div>
+        <div class="nt-body">
+          <div class="nt-moon dark-bg"><div class="shade"></div></div>
+          <div class="nt-mid">
+            <span class="nt-temp">−4°</span>
+            <span class="nt-cond">Ясно · ощущается −7°</span>
+            <span class="nt-phase">растущая луна · 68%</span>
+          </div>
+          <div class="nt-side">
+            <div><b>06:41</b><span>рассвет</span></div>
+            <div><b>7 ч 52</b><span>до утра</span></div>
+          </div>
+        </div>
+        <div class="nt-foot">
+          <span>ветер</span><b>3 м/с · СЗ</b>
+          <span class="nt-r">обновлено 23:14</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows nt light" data-tap="приложение">
+        <div class="nt-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="nt-title">Ночь</span>
+        </div>
+        <div class="nt-body">
+          <div class="nt-moon light-bg"><div class="shade"></div></div>
+          <div class="nt-mid">
+            <span class="nt-temp">−4°</span>
+            <span class="nt-cond">Ясно · ощущается −7°</span>
+            <span class="nt-phase">растущая луна · 68%</span>
+          </div>
+          <div class="nt-side">
+            <div><b>06:41</b><span>рассвет</span></div>
+            <div><b>7 ч 52</b><span>до утра</span></div>
+          </div>
+        </div>
+        <div class="nt-foot">
+          <span>ветер</span><b>3 м/с · СЗ</b>
+          <span class="nt-r">обновлено 23:14</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Фаза луны и освещённость</li>
+        <li>Ночная температура и ощущения</li>
+        <li>Рассвет и время до утра</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Виджет</b> → приложение</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Луна рисуется на Canvas с терминатором</li>
+        <li>Днём показывает закат и «до вечера»</li>
+        <li>Тема и язык из приложения</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№15 на одобрение.</b> Последний дизайн. После подтверждения — сборка APK 1.3.0 и Windows-приложение с виджетами.
+  </div>
+</main>
+</body>
+</html>

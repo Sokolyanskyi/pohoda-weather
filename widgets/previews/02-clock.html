@@ -1,0 +1,199 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pohoda Widgets — превью №2 «Часы + дата»</title>
+<link rel="stylesheet" href="preview.css">
+<style>
+  .cw-center { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cw-time { display: flex; align-items: baseline; font-size: 64px; font-weight: 650; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cw-colon { font-size: 48px; margin: 0 2px; color: var(--d-accent); transform: translateY(-4px); }
+  .light .cw-colon { color: var(--l-accent); }
+  .cw-date { font-size: 14px; opacity: .72; margin-top: 6px; padding: 4px 0; }
+  .cw-weather { display: flex; align-items: center; gap: 6px; font-size: 12.5px; padding-top: 9px; border-top: 1px solid; }
+  .dark .cw-weather { border-color: rgba(255,255,255,.08); }
+  .light .cw-weather { border-color: var(--l-line); }
+  .cw-weather .mini { width: 20px; height: 20px; flex: none; }
+  .cw-updated { margin-left: auto; opacity: .5; font-size: 11px; }
+  .cw-row { display: flex; align-items: center; gap: 20px; flex: 1; margin-top: 6px; min-width: 0; }
+  .cw-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1; }
+  .cw-side .cw-date { font-size: 16px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cw-side .cw-weather { border: 0; padding: 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="kicker"><i></i> Pohoda Widgets · превью 2 из 15</span>
+  <h1>№2 «Часы + дата» <small>2×2 · время и календарь</small></h1>
+  <p class="lede">
+    Крупное время, полная дата и ближайший будильник. Тап по часам открывает будильник,
+    тап по дате — календарь, тап по погодной строке или пустому месту — приложение.
+    Наведите курсор, чтобы увидеть зоны нажатия.
+  </p>
+</header>
+
+<main>
+  <h2>Android · 2×2</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема (midnight)</span>
+      <div class="phone">
+        <div class="screen single" style="--gap-bg: #0d1524;">
+          <div class="w android s2x2 dark">
+            <div class="w-head">
+              <div class="w-place">Київ</div>
+              <span class="chip" data-tap="будильник">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+                07:00
+              </span>
+            </div>
+            <div class="cw-center">
+              <div class="cw-time">
+                <span data-tap="будильник">14</span><span class="cw-colon">:</span><span data-tap="будильник">32</span>
+              </div>
+              <div class="cw-date" data-tap="календарь">среда, 10 декабря</div>
+            </div>
+            <div class="cw-weather" data-tap="приложение">
+              <svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/>
+                <g stroke="#38bdf8"><path d="M22 47v5M31 49v5M40 47v5"/></g>
+              </svg>
+              <span>−2° · Снег</span>
+              <span class="cw-updated">14:31</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock"></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема (daylight)</span>
+      <div class="phone" style="background: linear-gradient(180deg, #f4f7fc, #e3ebf7); border-color: #cfdaee;">
+        <div class="screen single" style="--gap-bg: #e8eef8;">
+          <div class="w android s2x2 light">
+            <div class="w-head">
+              <div class="w-place">Київ</div>
+              <span class="chip" data-tap="будильник">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+                07:00
+              </span>
+            </div>
+            <div class="cw-center">
+              <div class="cw-time">
+                <span data-tap="будильник">14</span><span class="cw-colon">:</span><span data-tap="будильник">32</span>
+              </div>
+              <div class="cw-date" data-tap="календарь">среда, 10 декабря</div>
+            </div>
+            <div class="cw-weather" data-tap="приложение">
+              <svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/>
+                <g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g>
+              </svg>
+              <span>−2° · Снег</span>
+              <span class="cw-updated">14:31</span>
+            </div>
+          </div>
+        </div>
+        <div class="dock" style="background:#c3d2ea"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Windows 11 · карточка</h2>
+  <div class="row">
+    <div class="frame">
+      <span class="cap">Тёмная тема</span>
+      <div class="w windows dark">
+        <div class="w-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="chip" data-tap="будильник">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+            Будильник 07:00
+          </span>
+        </div>
+        <div class="cw-row">
+          <div class="cw-time" style="font-size:72px">
+            <span data-tap="будильник">14</span><span class="cw-colon">:</span><span data-tap="будильник">32</span>
+          </div>
+          <div class="cw-side">
+            <div class="cw-date" data-tap="календарь">среда, 10 декабря 2026</div>
+            <div class="cw-weather" data-tap="приложение">
+              <svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(129,140,248,0.14)"/>
+                <g stroke="#38bdf8"><path d="M22 47v5M31 49v5M40 47v5"/></g>
+              </svg>
+              <span>−2° · Снег · ощущается −5°</span>
+            </div>
+          </div>
+          <span class="cw-updated" style="align-self:flex-end;">14:31</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <span class="cap">Светлая тема</span>
+      <div class="w windows light">
+        <div class="w-head">
+          <div class="w-place">Київ<small>Україна</small></div>
+          <span class="chip" data-tap="будильник">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+            Будильник 07:00
+          </span>
+        </div>
+        <div class="cw-row">
+          <div class="cw-time" style="font-size:72px">
+            <span data-tap="будильник">14</span><span class="cw-colon">:</span><span data-tap="будильник">32</span>
+          </div>
+          <div class="cw-side">
+            <div class="cw-date" data-tap="календарь">среда, 10 декабря 2026</div>
+            <div class="cw-weather" data-tap="приложение">
+              <svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 40a8 8 0 0 1 .5-15.9 11.5 11.5 0 0 1 21.8-1.4A8.4 8.4 0 0 1 44 40Z" fill="rgba(37,99,235,0.10)"/>
+                <g stroke="#0284c7"><path d="M22 47v5M31 49v5M40 47v5"/></g>
+              </svg>
+              <span>−2° · Снег · ощущается −5°</span>
+            </div>
+          </div>
+          <span class="cw-updated" style="align-self:flex-end;">14:31</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Что внутри</h2>
+  <div class="spec">
+    <article>
+      <h3>Данные</h3>
+      <ul>
+        <li>Время и дата живые, без задержек</li>
+        <li>Ближайший будильник из системы</li>
+        <li>Мини-строка погоды: температура и состояние</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Нажатия</h3>
+      <ul>
+        <li><b>Часы</b> → будильник</li>
+        <li><b>Дата</b> → календарь</li>
+        <li><b>Погода / фон</b> → приложение Pohoda</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Поведение</h3>
+      <ul>
+        <li>Без будильника чип скрывается</li>
+        <li>Тема и язык из приложения</li>
+        <li>Android: TextClock + RemoteViews; Windows: тот же дизайн в Electron</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="approve">
+    <b>№2 на одобрение.</b> Подтвердите дизайн — реализую его на Android и Windows,
+    затем покажу превью №3 «7 дней».
+  </div>
+</main>
+</body>
+</html>

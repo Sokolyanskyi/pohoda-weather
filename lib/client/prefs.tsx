@@ -13,7 +13,7 @@ import {
 import { PREFS_STORAGE_KEY } from "@/lib/client/storage";
 import { detectLocale, isLocale, translate, type MessageKey, type MessageVars } from "@/lib/i18n";
 import { FALLBACK_PLACE, guessPlace, samePlace } from "@/lib/places";
-import { applyTheme, detectTheme, isTheme, type ThemeId } from "@/lib/theme";
+import { applyTheme, detectTheme, isTheme, THEME_META, type ThemeId } from "@/lib/theme";
 import { applyStyle, DEFAULT_STYLE, isStyle, type StyleId } from "@/lib/style";
 import { applyFont, DEFAULT_FONT, isFont } from "@/lib/font";
 import type {
@@ -216,6 +216,30 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     if (typeof document !== "undefined") {
       document.documentElement.lang = prefs.locale;
     }
+  }, [prefs, ready]);
+
+  // Native widget layer (Android): mirror place, units, language and the
+  // active theme's colours so home-screen widgets match the app exactly.
+  useEffect(() => {
+    if (!ready || typeof window === "undefined") return;
+    const bridge = (
+      window as unknown as {
+        AndroidWidget?: { setPrefs: (json: string) => void };
+      }
+    ).AndroidWidget;
+    if (!bridge) return;
+    const meta = THEME_META[prefs.theme as ThemeId];
+        bridge.setPrefs(
+          JSON.stringify({
+            locale: prefs.locale,
+            tempUnit: prefs.temperature,
+            windUnit: prefs.wind,
+            pressureUnit: prefs.pressure,
+            precipUnit: prefs.precipitation,
+            place: prefs.place,
+            theme: { id: prefs.theme, scheme: meta.scheme, ...meta.preview },
+          }),
+        );
   }, [prefs, ready]);
 
   const update = useCallback((patch: Partial<Prefs>) => {

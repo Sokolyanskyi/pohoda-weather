@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>Виджеты Pohoda</title>
+    <link rel="stylesheet" href="widget.css" />
+    <link rel="stylesheet" href="manage.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand">
+          <span class="logo">P</span>
+          <div>
+            <h1>Виджеты Pohoda</h1>
+            <p>Рабочий стол Windows · 14 видов</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="openApp" type="button">Открыть приложение</button>
+          <button id="refresh" type="button" class="primary">Обновить погоду</button>
+        </div>
+      </header>
+
+      <section>
+        <h2>Добавить виджет</h2>
+        <div id="gallery" class="gallery"></div>
+      </section>
+
+      <section>
+        <h2>На рабочем столе</h2>
+        <div id="list" class="list"></div>
+        <p id="empty" class="empty">Пока ни одного виджета. Выберите вид выше.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Общие настройки</h2>
+        <div class="settings-grid">
+          <label class="field check">
+            <input type="checkbox" id="followApp" />
+            <span>Брать город, тему и единицы из приложения</span>
+          </label>
+          <label class="field">
+            <span>Тема</span>
+            <select id="theme"></select>
+          </label>
+          <label class="field">
+            <span>Язык</span>
+            <select id="locale"></select>
+          </label>
+          <label class="field">
+            <span>Температура</span>
+            <select id="temp">
+              <option value="c">°C</option>
+              <option value="f">°F</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Ветер</span>
+            <select id="wind">
+              <option value="kmh">км/ч</option>
+              <option value="ms">м/с</option>
+              <option value="mph">mph</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Давление</span>
+            <select id="pressure">
+              <option value="hpa">hPa</option>
+              <option value="mmhg">mmHg</option>
+              <option value="inhg">inHg</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Осадки</span>
+            <select id="precip">
+              <option value="mm">мм</option>
+              <option value="in">дюймы</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Обновлять, мин</span>
+            <input type="number" id="refreshMin" min="5" max="120" step="5" />
+          </label>
+          <label class="field check">
+            <input type="checkbox" id="widgetsVisible" />
+            <span>Показывать виджеты</span>
+          </label>
+          <label class="field check">
+            <input type="checkbox" id="autostart" />
+            <span>Запускать с Windows</span>
+          </label>
+          <label class="field check">
+            <input type="checkbox" id="startHidden" />
+            <span>При запуске сразу в трей</span>
+          </label>
+          <div class="field place-field">
+            <span>Город для виджетов</span>
+            <div class="place-row">
+              <input type="text" id="placeQuery" placeholder="Найти город…" autocomplete="off" />
+              <button id="placeClear" type="button">Из приложения</button>
+            </div>
+            <div id="placeCurrent" class="place-current"></div>
+            <div id="placeResults" class="place-results"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="render.js"></script>
+    <script src="manage.js"></script>
+  </body>
+</html>
